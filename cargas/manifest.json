@@ -11,8 +11,7 @@
         "role": "Ingeniería e Infraestructura AWS"
       },
       "kind": "historical",
-      "branch": "main",
-      "label": "Inicialización del repositorio"
+      "branch": "main"
     },
     {
       "id": 2,
@@ -100,56 +99,8 @@
         "email": "jhoksanayaneth@gmail.com",
         "role": "Psicología y Criterio Ético"
       },
-      "kind": "feature",
-      "syncMainToDevelopFirst": true,
-      "branch": "features/marco-etico-y-explicabilidad",
-      "baseBranch": "develop",
-      "targetBranch": "develop",
-      "prTitle": "feat(etica): incorporar razones de compatibilidad, guarda del test y politica de datos",
-      "prBody": "Define los mensajes explicativos de compatibilidad sin lenguaje de rechazo, la guarda previa del cuestionario y la estructura normativa de privacidad.",
-      "reviewer": "William Castañeda",
-      "merger": "William Castañeda",
-      "precondition": {
-        "type": "changelog_version_in_main",
-        "version": "0.1.0",
-        "waitMsg": "La versión base 0.1.0 debe estar publicada en 'main'."
-      },
-      "commits": [
-        {
-          "message": "feat(etica): incorporar razones de compatibilidad, guarda del test y politica de datos",
-          "offsetMinutesAgo": 6,
-          "files": [
-            ".gitattributes",
-            "scripts/verificar-ciudades.mjs",
-            "scripts/validar-test-psicometrico.mjs",
-            "src/data/psychometric-test.json",
-            "src/data/textos-adoptante.ts",
-            "src/data/textos-fundacion.ts",
-            "src/config/responsable.ts",
-            "src/config/responsable.test.ts",
-            "src/data/politica-privacidad.ts",
-            "src/data/politica-privacidad.test.ts",
-            "src/lib/razones-adoptante.ts",
-            "src/lib/razones-adoptante.test.ts",
-            "src/lib/guarda-test.ts",
-            "src/lib/borrador-test.ts",
-            "src/lib/tipos-solicitud.ts",
-            "src/lib/ficha-solicitud.ts",
-            "src/components/RequiereTest.tsx"
-          ]
-        },
-        {
-          "message": "docs(changelog): registrar criterios de explicabilidad etica y politica de privacidad",
-          "offsetMinutesAgo": 1,
-          "changelog": {
-            "ADD": [
-              "- Incorpora el generador de razones de afinidad comprensibles para cada persona sin utilizar lenguaje de rechazo.",
-              "- Agrega la guarda que exige completar el cuestionario antes de abrir el catálogo y la política estructurada de datos."
-            ]
-          },
-          "files": []
-        }
-      ]
+      "kind": "historical",
+      "branch": "features/marco-etico-y-explicabilidad"
     },
     {
       "id": 10,
@@ -159,113 +110,8 @@
         "email": "wcastanedalopez@gmail.com",
         "role": "Ingeniería e Infraestructura AWS"
       },
-      "kind": "feature",
-      "branch": "features/seguridad-sql-y-zona-fundacion",
-      "baseBranch": "develop",
-      "targetBranch": "develop",
-      "prTitle": "feat(fundacion): migraciones SQL 0002-0006, semáforo de triaje, acta offline y Escudo",
-      "prBody": "Implementa el recálculo del semáforo en servidor, protección de actas, Escudo seudonimizado por organización y módulos operativos de fundaciones.",
-      "reviewer": "Adriana Castañeda",
-      "merger": "William Castañeda",
-      "precondition": {
-        "type": "file_in_branch",
-        "branch": "develop",
-        "path": "src/lib/razones-adoptante.ts",
-        "waitMsg": "Falta aprobar y hacer Merge en GitHub del PR del Turno 9 (features/marco-etico-y-explicabilidad -> develop)."
-      },
-      "commits": [
-        {
-          "message": "feat(supabase): incorporar migraciones 0002 a 0006, paquete de datos demo y pruebas sql",
-          "offsetMinutesAgo": 9,
-          "files": [
-            "supabase/migrations/0001_esquema_blindado_rls_rpc.sql",
-            "supabase/migrations/0002_integridad_triaje.sql",
-            "supabase/migrations/0003_evidencia_y_retencion.sql",
-            "supabase/migrations/0004_rate_limit_marcadores.sql",
-            "supabase/migrations/0005_escudo_por_organizacion.sql",
-            "supabase/migrations/0006_solo_apadrinar_bienestar.sql",
-            "supabase/snippets/01_primer_admin_curadora_y_organizaciones.sql",
-            "supabase/snippets/02_demo_datos_ficticios.sql",
-            "supabase/demo/aplicar-demo.sql",
-            "supabase/demo/verificar-demo.sql",
-            "supabase/tests/red-team-rls.mjs",
-            "scripts/generar-paquete-demo.mjs"
-          ]
-        },
-        {
-          "message": "feat(fundacion): implementar semaforo con recalculo, publicacion sin senal y escudo por organizacion",
-          "offsetMinutesAgo": 5,
-          "files": [
-            "src/vite-env.d.ts",
-            "src/config/brand.ts",
-            "src/lib/types.ts",
-            "src/lib/entorno.ts",
-            "src/lib/entorno.test.ts",
-            "src/lib/retencion-dispositivo.ts",
-            "src/lib/retencion-dispositivo.test.ts",
-            "src/lib/security-shield.ts",
-            "src/lib/security-shield.test.ts",
-            "src/lib/supabase-service.ts",
-            "src/lib/matching-engine.ts",
-            "src/lib/matching-engine.test.ts",
-            "src/lib/whatsapp.ts",
-            "src/lib/whatsapp.test.ts",
-            "src/lib/image-compressor.ts",
-            "src/lib/offline-vault.ts",
-            "src/lib/safe-storage.ts",
-            "src/lib/pwa.ts",
-            "src/components/FoundationTriageDashboard.tsx",
-            "src/components/OutboxPanel.tsx",
-            "src/components/PetQuickTagger.tsx",
-            "src/components/Mantenimiento.tsx",
-            "src/components/AvisoPerfilGuardado.tsx"
-          ]
-        },
-        {
-          "message": "feat(fundacion): habilitar acta con firma tactil offline y vistas operativas de fundaciones",
-          "offsetMinutesAgo": 3,
-          "files": [
-            "src/components/SignaturePad.tsx",
-            "src/components/LegalAdoptionContract.tsx",
-            "src/components/AdopterPsychometricWizard.tsx",
-            "src/components/CitySelector.tsx",
-            "src/components/PetCard.tsx",
-            "src/data/demo-seed.ts",
-            "src/data/followup-333.ts",
-            "src/data/legal-contrato.ts",
-            "src/data/quick-tags.ts",
-            "src/app/AppContext.tsx",
-            "src/app/routes/Catalogo.tsx",
-            "src/app/routes/Contrato.tsx",
-            "src/app/routes/Escudo.tsx",
-            "src/app/routes/Ingresar.tsx",
-            "src/app/routes/Inicio.tsx",
-            "src/app/routes/Mascota.tsx",
-            "src/app/routes/Panel.tsx",
-            "src/app/routes/Privacidad.tsx",
-            "src/app/routes/Publicar.tsx",
-            "src/app/routes/Seguimiento.tsx",
-            "src/app/routes/TestCompatibilidad.tsx"
-          ]
-        },
-        {
-          "message": "docs(changelog): documentar migraciones de seguridad, zona de fundacion y acta offline",
-          "offsetMinutesAgo": 1,
-          "changelog": {
-            "ADD": [
-              "- Incorpora el panel de semáforo para fundaciones, el acta con firma táctil sin señal y el Escudo seudonimizado.",
-              "- Agrega el paquete automatizado de datos ficticios verificados para pruebas y demostraciones seguras."
-            ],
-            "CHANGE": [
-              "- Refuerza el esquema SQL con validación completa del triaje, retención de actas y aislamiento de reportes por organización."
-            ],
-            "REMOVE": [
-              "- Elimina la persistencia local del número de WhatsApp en el navegador después de postular."
-            ]
-          },
-          "files": []
-        }
-      ]
+      "kind": "historical",
+      "branch": "features/seguridad-sql-y-zona-fundacion"
     },
     {
       "id": 11,
@@ -275,32 +121,9 @@
         "email": "wcastanedalopez@gmail.com",
         "role": "Ingeniería e Infraestructura AWS"
       },
-      "kind": "release",
+      "kind": "historical_release",
       "version": "0.2.0",
-      "releaseDate": "2026-12-13",
-      "branch": "release/0.2.0",
-      "baseBranch": "develop",
-      "targetBranch": "main",
-      "prTitle": "chore(release): publicar versión 0.2.0 con zona de fundación, Escudo y blindaje SQL",
-      "prBody": "Segundo corte estable con herramientas operativas para fundaciones, firma digital offline, Escudo por organización y migraciones 0002-0006.",
-      "reviewer": "Jhoksana Herrera",
-      "merger": "William Castañeda",
-      "precondition": {
-        "type": "file_in_branch",
-        "branch": "develop",
-        "path": "supabase/migrations/0006_solo_apadrinar_bienestar.sql",
-        "waitMsg": "Falta aprobar y hacer Merge en GitHub del PR del Turno 10 (features/seguridad-sql-y-zona-fundacion -> develop)."
-      },
-      "commits": [
-        {
-          "message": "chore(release): publicar version 0.2.0 con zona de fundacion, escudo y blindaje sql",
-          "offsetMinutesAgo": 1,
-          "releaseVersion": "0.2.0",
-          "files": [
-            "package.json"
-          ]
-        }
-      ]
+      "branch": "release/0.2.0"
     },
     {
       "id": 12,
@@ -310,127 +133,8 @@
         "email": "castanedal1409@gmail.com",
         "role": "Producto y Experiencia Aleya 2.0"
       },
-      "kind": "feature",
-      "syncMainToDevelopFirst": true,
-      "branch": "features/sistema-diseno-y-zona-publica-v2",
-      "baseBranch": "develop",
-      "targetBranch": "develop",
-      "prTitle": "feat(v2): sistema de diseño Aleya 2.0, historias reales WebP y zona pública",
-      "prBody": "Construye la biblioteca de componentes V2 con fuentes locales, historias autorizadas sin metadatos EXIF y vistas públicas adaptables.",
-      "reviewer": "William Castañeda",
-      "merger": "William Castañeda",
-      "precondition": {
-        "type": "changelog_version_in_main",
-        "version": "0.2.0",
-        "waitMsg": "Falta aprobar y hacer Merge en GitHub del PR del Turno 11 (release/0.2.0 -> main)."
-      },
-      "commits": [
-        {
-          "message": "feat(v2-ui): incorporar fuentes locales, tokens de tema dia y noche, iconos y componentes base v2",
-          "offsetMinutesAgo": 8,
-          "files": [
-            "package.json",
-            "package-lock.json",
-            "src/styles/index.css",
-            "scripts/alcance-v2.mjs",
-            "scripts/alcance-v2.d.mts",
-            "scripts/generar-iconos.mjs",
-            "scripts/generar-iconos-v2.mjs",
-            "src/ui/v2/AnilloAfinidad.tsx",
-            "src/ui/v2/Button.tsx",
-            "src/ui/v2/CaminoACasa.tsx",
-            "src/ui/v2/Card.tsx",
-            "src/ui/v2/Chip.tsx",
-            "src/ui/v2/ChoiceList.tsx",
-            "src/ui/v2/Dialogo.tsx",
-            "src/ui/v2/EstadoConexion.tsx",
-            "src/ui/v2/Field.tsx",
-            "src/ui/v2/FotoAutorizada.tsx",
-            "src/ui/v2/HistoriasDeHogar.tsx",
-            "src/ui/v2/Icono.tsx",
-            "src/ui/v2/Interruptor.tsx",
-            "src/ui/v2/ListenButton.tsx",
-            "src/ui/v2/ProgresoTest.tsx",
-            "src/ui/v2/Skeleton.tsx",
-            "src/ui/v2/camino-logica.ts",
-            "src/ui/v2/clases-boton.ts",
-            "src/ui/v2/cn.ts",
-            "src/ui/v2/componentes.test.tsx",
-            "src/ui/v2/estilos/fuentes.css",
-            "src/ui/v2/estilos/v2.css",
-            "src/ui/v2/iconos/iconos.test.ts",
-            "src/ui/v2/iconos/phosphor.ts",
-            "src/ui/v2/iconos/tipos.ts",
-            "src/ui/v2/logica.test.ts",
-            "src/ui/v2/logica.ts",
-            "src/ui/v2/marca/Marca.tsx",
-            "src/ui/v2/marca/mascota.css",
-            "src/ui/v2/navegacion.tsx",
-            "src/ui/v2/shells.tsx",
-            "src/ui/v2/tokens.test.ts",
-            "src/dev/galeria-v2/Galeria.tsx",
-            "src/dev/galeria-v2/galeria.css",
-            "docs/diseno/aleya-2.0/HANDOFF.md",
-            "docs/diseno/aleya-2.0/assets/iconos-usados.md"
-          ]
-        },
-        {
-          "message": "feat(historias): publicar historias reales de adopcion en formato webp optimizado sin metadatos",
-          "offsetMinutesAgo": 5,
-          "files": [
-            "public/historias/apolo-brazos-480.webp",
-            "public/historias/apolo-sofa-480.webp",
-            "public/historias/luna-480.webp",
-            "public/historias/luna-960.webp",
-            "public/historias/siki-480.webp",
-            "public/historias/trueno-apolo-480.webp",
-            "public/historias/trueno-apolo-960.webp",
-            "src/data/historias.ts",
-            "src/data/historias.test.ts",
-            "scripts/historias/webp.d.mts",
-            "scripts/historias/webp.mjs",
-            "scripts/convertir-historias.mjs",
-            "scripts/verificar-historias.mjs"
-          ]
-        },
-        {
-          "message": "feat(v2-publica): construir inicio adaptable v2, aviso antiestafas, ingreso por codigo y guia 3-3-3",
-          "offsetMinutesAgo": 3,
-          "files": [
-            "src/app/v2/zonas.ts",
-            "src/app/v2/MantenimientoV2.tsx",
-            "src/app/v2/logica-publica.test.ts",
-            "src/app/v2/publica/AvisoEstafas.tsx",
-            "src/app/v2/publica/InicioV2.tsx",
-            "src/app/v2/publica/NoEncontradaV2.tsx",
-            "src/app/v2/publica/PrivacidadV2.tsx",
-            "src/app/v2/publica/SeguimientoV2.tsx",
-            "src/app/v2/publica/ZonaPublica.tsx",
-            "src/app/v2/publica/aviso-logica.ts",
-            "src/app/v2/publica/clases-ciudad.ts",
-            "src/app/v2/publica/cromado.ts",
-            "src/app/v2/publica/estilo.ts",
-            "src/app/v2/publica/navegacion-publica.ts",
-            "src/app/v2/publica/secciones-privacidad.ts",
-            "src/app/v2/publica/secciones.ts",
-            "src/app/v2/publica/seguimiento-logica.ts",
-            "src/app/v2/ingreso/CodigoOtp.tsx",
-            "src/app/v2/ingreso/IngresoV2.tsx",
-            "src/app/v2/ingreso/otp-logica.ts"
-          ]
-        },
-        {
-          "message": "docs(changelog): registrar sistema de diseno aleya 2.0, historias y zona publica",
-          "offsetMinutesAgo": 1,
-          "changelog": {
-            "ADD": [
-              "- Incorpora el sistema visual Aleya 2.0 con tipografías locales, anillo de afinidad, mascota ilustrada y botón de lectura en voz alta.",
-              "- Agrega la nueva página de inicio adaptable con historias de adopción en WebP sin EXIF, aviso antiestafas e ingreso por código."
-            ]
-          },
-          "files": []
-        }
-      ]
+      "kind": "historical",
+      "branch": "features/sistema-diseno-y-zona-publica-v2"
     },
     {
       "id": 13,
@@ -440,43 +144,8 @@
         "email": "jhoksanayaneth@gmail.com",
         "role": "Psicología y Criterio Ético"
       },
-      "kind": "feature",
-      "branch": "features/test-interactivo-voz-y-pausa-v2",
-      "baseBranch": "develop",
-      "targetBranch": "develop",
-      "prTitle": "feat(v2-test): cuestionario interactivo de 7 situaciones con voz y pausa empática",
-      "prBody": "Implementa la experiencia guiada del test con lectura opcional en voz alta, avance visual del compañero y redirección empática hacia el apadrinamiento.",
-      "reviewer": "Adriana Castañeda",
-      "merger": "William Castañeda",
-      "precondition": {
-        "type": "file_in_branch",
-        "branch": "develop",
-        "path": "src/app/v2/publica/InicioV2.tsx",
-        "waitMsg": "Falta aprobar y hacer Merge en GitHub del PR del Turno 12 (features/sistema-diseno-y-zona-publica-v2 -> develop)."
-      },
-      "commits": [
-        {
-          "message": "feat(v2-test): implementar cuestionario v2 con lectura en voz alta, mascota animada y pausa empatica",
-          "offsetMinutesAgo": 5,
-          "files": [
-            "src/app/v2/adopcion/Enfoque.tsx",
-            "src/app/v2/adopcion/Barras5DV2.tsx",
-            "src/app/v2/adopcion/test-logica.ts",
-            "src/app/v2/adopcion/TestV2.tsx",
-            "src/app/v2/adopcion/PausaV2.tsx"
-          ]
-        },
-        {
-          "message": "docs(changelog): documentar experiencia del test v2 con boton escuchar y redireccion empatica",
-          "offsetMinutesAgo": 1,
-          "changelog": {
-            "ADD": [
-              "- Implementa la experiencia interactiva del cuestionario con opción de escucha por voz, progreso visual y pantalla empática de pausa."
-            ]
-          },
-          "files": []
-        }
-      ]
+      "kind": "historical",
+      "branch": "features/test-interactivo-voz-y-pausa-v2"
     },
     {
       "id": 14,
@@ -486,75 +155,8 @@
         "email": "castanedal1409@gmail.com",
         "role": "Producto y Experiencia Aleya 2.0"
       },
-      "kind": "feature",
-      "branch": "features/catalogo-afinidad-y-postulacion-v2",
-      "baseBranch": "develop",
-      "targetBranch": "develop",
-      "prTitle": "feat(v2-adopcion): catálogo ordenado por afinidad, ficha explicativa y postulación en 3 pasos",
-      "prBody": "Completa el flujo de adopción Aleya 2.0 con explicación de porcentaje por mascota, postulación guiada en tres pasos, confirmación y pruebas E2E.",
-      "reviewer": "William Castañeda",
-      "merger": "William Castañeda",
-      "precondition": {
-        "type": "file_in_branch",
-        "branch": "develop",
-        "path": "src/app/v2/adopcion/TestV2.tsx",
-        "waitMsg": "Falta aprobar y hacer Merge en GitHub del PR del Turno 13 (features/test-interactivo-voz-y-pausa-v2 -> develop)."
-      },
-      "commits": [
-        {
-          "message": "feat(v2-catalogo): desarrollar catalogo con anillo de afinidad, explicacion de orden y ficha detallada",
-          "offsetMinutesAgo": 6,
-          "files": [
-            "src/app/v2/adopcion/comunes.tsx",
-            "src/app/v2/adopcion/media.ts",
-            "src/app/v2/adopcion/catalogo-logica.ts",
-            "src/app/v2/adopcion/CatalogoV2.tsx",
-            "src/app/v2/adopcion/ficha-logica.ts",
-            "src/app/v2/adopcion/FichaV2.tsx",
-            "src/app/v2/adopcion/MascotaV2.tsx"
-          ]
-        },
-        {
-          "message": "feat(v2-postulacion): integrar postulacion guiada en tres pasos, confirmacion, enrutador v2 y pruebas e2e",
-          "offsetMinutesAgo": 3,
-          "files": [
-            "src/app/v2/adopcion/ConfirmacionV2.tsx",
-            "src/app/v2/adopcion/PostulacionV2.tsx",
-            "src/app/v2/adopcion/adopcion-logica.test.ts",
-            "src/app/v2/adopcion/postulacion-logica.ts",
-            "src/app/v2/adopcion/tipos-envio.ts",
-            "src/app/v2/AppV2.tsx",
-            "src/app/App.tsx",
-            "src/main.tsx",
-            "eslint.config.js",
-            "tests/smoke/.gitignore",
-            "tests/smoke/package.json",
-            "tests/smoke/playwright.config.ts",
-            "tests/smoke/scripts/estampar-sw.mjs",
-            "tests/smoke/scripts/rutas-vista-previa.mjs",
-            "tests/smoke/scripts/smoke-audit.mjs",
-            "tests/smoke/specs/01-rutas-a11y.spec.ts",
-            "tests/smoke/specs/02-adoptante.spec.ts",
-            "tests/smoke/specs/03-curaduria.spec.ts",
-            "tests/smoke/specs/09-galeria-v2.spec.ts",
-            "tests/smoke/specs/10-publica-v2.spec.ts",
-            "tests/smoke/specs/11-adopcion-v2.spec.ts",
-            "tests/smoke/specs/_helpers.ts",
-            "tests/smoke/specs/_v2.ts"
-          ]
-        },
-        {
-          "message": "docs(changelog): registrar catalogo por afinidad, postulacion en tres pasos y suite e2e v2",
-          "offsetMinutesAgo": 1,
-          "changelog": {
-            "ADD": [
-              "- Construye el catálogo V2 ordenado por porcentaje de afinidad con explicación de resultados y ficha detallada.",
-              "- Integra la postulación guiada en tres pasos con pantalla de confirmación y pruebas automatizadas con Playwright."
-            ]
-          },
-          "files": []
-        }
-      ]
+      "kind": "historical",
+      "branch": "features/catalogo-afinidad-y-postulacion-v2"
     },
     {
       "id": 15,
@@ -564,81 +166,8 @@
         "email": "wcastanedalopez@gmail.com",
         "role": "Ingeniería e Infraestructura AWS"
       },
-      "kind": "feature",
-      "branch": "features/despliegue-aws-amplify-y-arquitectura",
-      "baseBranch": "develop",
-      "targetBranch": "develop",
-      "prTitle": "feat(aws): configuración de AWS Amplify Hosting, cabeceras CSP, arquitectura y CI/CD",
-      "prBody": "Prepara el despliegue estricto en AWS Amplify con CSP hacia API Gateway us-east-2, verificadores de arranque, diagrama de arquitectura y flujos CI.",
-      "reviewer": "Adriana Castañeda",
-      "merger": "William Castañeda",
-      "precondition": {
-        "type": "file_in_branch",
-        "branch": "develop",
-        "path": "src/app/v2/AppV2.tsx",
-        "waitMsg": "Falta aprobar y hacer Merge en GitHub del PR del Turno 14 (features/catalogo-afinidad-y-postulacion-v2 -> develop)."
-      },
-      "commits": [
-        {
-          "message": "feat(aws): configurar build estricto en amplify hosting, cabeceras csp para api gateway y reescrituras spa",
-          "offsetMinutesAgo": 6,
-          "deleteFiles": [
-            "public/_headers"
-          ],
-          "files": [
-            "amplify.yml",
-            "customHttp.yml",
-            "infra/amplify/reescrituras-spa.json",
-            ".env.example",
-            "public/sw.js",
-            "vite.config.ts",
-            "scripts/despliegue/custom-http.mjs",
-            "scripts/despliegue/precache.d.mts",
-            "scripts/despliegue/precache.mjs",
-            "scripts/despliegue/reescrituras.mjs",
-            "scripts/ejecutar-vitest.mjs",
-            "scripts/medir-arranque.mjs",
-            "scripts/presupuesto-arranque.json",
-            "scripts/verificar-despliegue.mjs",
-            "scripts/verificar-v2.mjs",
-            "scripts/revisar-antes-de-publicar.mjs",
-            "tests/despliegue/alcance-v2.test.ts",
-            "tests/despliegue/amplify.test.ts",
-            "tests/despliegue/arranque.test.ts",
-            "tests/despliegue/ejecutar-vitest.test.ts",
-            "tests/despliegue/guardian-ciudades.test.ts",
-            "tests/despliegue/verificador.test.ts"
-          ]
-        },
-        {
-          "message": "docs(arquitectura): publicar diagrama de arquitectura aws, guia de despliegue y flujos de integracion continua",
-          "offsetMinutesAgo": 3,
-          "files": [
-            "docs/arquitectura-aleya.png",
-            "docs/arquitectura-aleya.svg",
-            "docs/DESPLIEGUE-AWS.md",
-            "docs/DEMO-CHECKLIST.md",
-            ".github/workflows/ci.yml",
-            ".github/workflows/supabase-backup.yml",
-            ".github/workflows/supabase-keepalive.yml",
-            "README.md"
-          ]
-        },
-        {
-          "message": "docs(changelog): documentar arquitectura en aws amplify, cabeceras de seguridad y pipeline ci",
-          "offsetMinutesAgo": 1,
-          "changelog": {
-            "ADD": [
-              "- Configura el despliegue en AWS Amplify Hosting con cabeceras de seguridad CSP para API Gateway, reescrituras SPA y diagrama de arquitectura.",
-              "- Incorpora los verificadores de presupuesto de arranque, aislamiento de recursos V2, escáner previo de publicación y pipeline CI."
-            ],
-            "REMOVE": [
-              "- Retira el archivo estático de cabeceras heredado de Cloudflare a favor de la configuración nativa de AWS Amplify."
-            ]
-          },
-          "files": []
-        }
-      ]
+      "kind": "historical",
+      "branch": "features/despliegue-aws-amplify-y-arquitectura"
     },
     {
       "id": 16,
@@ -648,27 +177,217 @@
         "email": "castanedal1409@gmail.com",
         "role": "Producto y Experiencia Aleya 2.0"
       },
-      "kind": "release",
+      "kind": "historical_release",
       "version": "0.3.0",
-      "releaseDate": "2026-12-13",
-      "branch": "release/0.3.0",
+      "branch": "release/0.3.0"
+    },
+    {
+      "id": 17,
+      "author": {
+        "key": "jhoksana",
+        "name": "Jhoksana Herrera",
+        "email": "jhoksanayaneth@gmail.com",
+        "role": "Psicología y Criterio Ético"
+      },
+      "kind": "feature",
+      "syncMainToDevelopFirst": true,
+      "branch": "features/motor-triaje-compartido-y-permisos",
       "baseBranch": "develop",
-      "targetBranch": "main",
-      "prTitle": "chore(release): publicar versión 0.3.0 con interfaz Aleya 2.0 y despliegue en AWS Amplify",
-      "prBody": "Corte final preparado para demostración en AWS Amplify con experiencia completa Aleya 2.0, verificación de seguridad y pipeline CI.",
+      "targetBranch": "develop",
+      "prTitle": "feat(triaje): desacoplar evaluación ética del semáforo y reglas de acceso del equipo",
+      "prBody": "Extrae la lógica compartida de recálculo psicométrico del semáforo y la verificación de acceso por membresía para reutilizarla en toda la aplicación.",
+      "reviewer": "William Castañeda",
+      "merger": "William Castañeda",
+      "precondition": {
+        "type": "changelog_version_in_main",
+        "version": "0.3.1",
+        "waitMsg": "La versión 0.3.1 debe estar publicada en 'main'."
+      },
+      "commits": [
+        {
+          "message": "feat(triaje): extraer motor compartido de evaluacion de solicitudes y reglas de acceso por rol",
+          "offsetMinutesAgo": 5,
+          "files": [
+            "src/lib/triaje.ts",
+            "src/lib/triaje.test.ts",
+            "src/lib/acceso-equipo.ts",
+            "src/lib/acceso-equipo.test.ts",
+            "src/components/FoundationTriageDashboard.tsx",
+            "src/components/RequireMembership.tsx"
+          ]
+        },
+        {
+          "message": "docs(changelog): registrar desacoplamiento de logica de triaje y control de membresia",
+          "offsetMinutesAgo": 1,
+          "changelog": {
+            "CHANGE": [
+              "- Desacopla el motor de recálculo del semáforo y las guardas de membresía en módulos compartidos con pruebas unitarias."
+            ]
+          },
+          "files": []
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "author": {
+        "key": "adriana",
+        "name": "Adriana Castañeda",
+        "email": "castanedal1409@gmail.com",
+        "role": "Producto y Experiencia Aleya 2.0"
+      },
+      "kind": "feature",
+      "branch": "features/firma-tactil-y-armazon-nocturno-v2",
+      "baseBranch": "develop",
+      "targetBranch": "develop",
+      "prTitle": "feat(v2-ui): agregar lienzo FirmaPad en tema noche, armazón de equipo y lógica de acta/borrador",
+      "prBody": "Incorpora el componente táctil de firma para tema noche, amplía las reglas de tokens del equipo y desacopla el sellado de actas y borradores offline.",
       "reviewer": "William Castañeda",
       "merger": "William Castañeda",
       "precondition": {
         "type": "file_in_branch",
         "branch": "develop",
-        "path": "amplify.yml",
-        "waitMsg": "Falta aprobar y hacer Merge en GitHub del PR del Turno 15 (features/despliegue-aws-amplify-y-arquitectura -> develop)."
+        "path": "src/lib/triaje.ts",
+        "waitMsg": "Falta aprobar y hacer Merge en GitHub del PR del Turno 17 (features/motor-triaje-compartido-y-permisos -> develop)."
       },
       "commits": [
         {
-          "message": "chore(release): publicar version 0.3.0 con interfaz aleya 2.0 y despliegue en aws amplify",
+          "message": "feat(v2-ui): agregar lienzo de firma tactil para tema noche y armazon lateral del equipo",
+          "offsetMinutesAgo": 6,
+          "files": [
+            "src/ui/v2/FirmaPad.tsx",
+            "src/ui/v2/shells.tsx",
+            "src/ui/v2/componentes.test.tsx",
+            "src/ui/v2/tokens.test.ts",
+            "docs/diseno/aleya-2.0/HANDOFF.md"
+          ]
+        },
+        {
+          "message": "feat(dominio): desacoplar logica de sellado de actas y borradores de publicacion local",
+          "offsetMinutesAgo": 3,
+          "files": [
+            "src/lib/acta-solicitud.ts",
+            "src/lib/acta-solicitud.test.ts",
+            "src/lib/publicar-borrador.ts",
+            "src/lib/publicar-borrador.test.ts",
+            "src/components/LegalAdoptionContract.tsx",
+            "src/components/PetQuickTagger.tsx"
+          ]
+        },
+        {
+          "message": "docs(changelog): documentar lienzo de firma v2, armazon nocturno y modulos de acta y borrador",
           "offsetMinutesAgo": 1,
-          "releaseVersion": "0.3.0",
+          "changelog": {
+            "ADD": [
+              "- Agrega el componente táctil de firma electrónica adaptado al tema noche y el armazón de navegación para fundaciones."
+            ],
+            "CHANGE": [
+              "- Centraliza el sellado criptográfico de actas y la gestión de borradores locales de publicación."
+            ]
+          },
+          "files": []
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "author": {
+        "key": "william",
+        "name": "William Castañeda",
+        "email": "wcastanedalopez@gmail.com",
+        "role": "Ingeniería e Infraestructura AWS"
+      },
+      "kind": "feature",
+      "branch": "features/zona-fundacion-tema-noche-v2",
+      "baseBranch": "develop",
+      "targetBranch": "develop",
+      "prTitle": "feat(v2-fundacion): zona operativa del equipo en tema noche (Semáforo, Acta, Escudo y Publicar)",
+      "prBody": "Completa la experiencia Aleya 2.0 en tema noche para fundaciones y curaduría con explicación de color del semáforo, firma de acta sin señal, consulta del Escudo y publicación con punto de extensión para revisión de fotos.",
+      "reviewer": "Adriana Castañeda",
+      "merger": "William Castañeda",
+      "precondition": {
+        "type": "file_in_branch",
+        "branch": "develop",
+        "path": "src/ui/v2/FirmaPad.tsx",
+        "waitMsg": "Falta aprobar y hacer Merge en GitHub del PR del Turno 18 (features/firma-tactil-y-armazon-nocturno-v2 -> develop)."
+      },
+      "commits": [
+        {
+          "message": "feat(v2-fundacion): construir zona del equipo en tema noche con semaforo y detalle explicativo",
+          "offsetMinutesAgo": 6,
+          "files": [
+            "src/app/v2/equipo/contexto.ts",
+            "src/app/v2/equipo/equipo-logica.ts",
+            "src/app/v2/equipo/equipo-logica.test.ts",
+            "src/app/v2/equipo/semaforo-textos.ts",
+            "src/app/v2/equipo/Barras5DEquipo.tsx",
+            "src/app/v2/equipo/ListaSemaforo.tsx",
+            "src/app/v2/equipo/DetalleSolicitud.tsx",
+            "src/app/v2/equipo/FundacionV2.tsx",
+            "src/app/v2/equipo/ZonaEquipo.tsx"
+          ]
+        },
+        {
+          "message": "feat(v2-fundacion): integrar acta digital, escudo, publicacion con punto de revision y rutas v2",
+          "offsetMinutesAgo": 3,
+          "files": [
+            "src/app/v2/equipo/ActaV2.tsx",
+            "src/app/v2/equipo/EscudoV2.tsx",
+            "src/app/v2/equipo/RevisarFoto.tsx",
+            "src/app/v2/equipo/revisar-foto.test.tsx",
+            "src/app/v2/equipo/PublicarV2.tsx",
+            "src/app/v2/equipo/equipo-arquitectura.test.ts",
+            "src/app/v2/zonas.ts",
+            "src/app/v2/AppV2.tsx",
+            "src/app/v2/logica-publica.test.ts",
+            "docs/DEMO-CHECKLIST.md",
+            "scripts/medir-arranque.mjs",
+            "tests/smoke/scripts/smoke-audit.mjs",
+            "tests/smoke/specs/12-equipo-v2.spec.ts"
+          ]
+        },
+        {
+          "message": "docs(changelog): registrar zona completa de fundacion en tema noche para aleya 2.0",
+          "offsetMinutesAgo": 1,
+          "changelog": {
+            "ADD": [
+              "- Construye la zona operativa de fundaciones en tema noche con tablero semáforo explicativo, firma de acta sin conexión, consulta del Escudo y publicación rápida.",
+              "- Incorpora las pruebas de arquitectura, lógica de permisos por rol y suite extremo a extremo de la zona del equipo."
+            ]
+          },
+          "files": []
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "author": {
+        "key": "william",
+        "name": "William Castañeda",
+        "email": "wcastanedalopez@gmail.com",
+        "role": "Ingeniería e Infraestructura AWS"
+      },
+      "kind": "release",
+      "version": "0.4.0",
+      "releaseDate": "2026-12-13",
+      "branch": "release/0.4.0",
+      "baseBranch": "develop",
+      "targetBranch": "main",
+      "prTitle": "chore(release): publicar versión 0.4.0 con zona de fundación en tema noche de Aleya 2.0",
+      "prBody": "Cuarto corte estable que completa las vistas operativas de fundaciones y curaduría en tema noche dentro de Aleya 2.0.",
+      "reviewer": "Adriana Castañeda",
+      "merger": "William Castañeda",
+      "precondition": {
+        "type": "file_in_branch",
+        "branch": "develop",
+        "path": "src/app/v2/equipo/FundacionV2.tsx",
+        "waitMsg": "Falta aprobar y hacer Merge en GitHub del PR del Turno 19 (features/zona-fundacion-tema-noche-v2 -> develop)."
+      },
+      "commits": [
+        {
+          "message": "chore(release): publicar version 0.4.0 con zona de fundacion en tema noche de aleya 2.0",
+          "offsetMinutesAgo": 1,
+          "releaseVersion": "0.4.0",
           "files": [
             "package.json"
           ]

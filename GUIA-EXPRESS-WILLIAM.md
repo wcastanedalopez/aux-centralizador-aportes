@@ -1,15 +1,13 @@
-# Guía Maestra Express (1 Hora) · William Castañeda
+# Guía Maestra Express · Corte 3 (`v0.4.0`) · William Castañeda
 
 Repositorio destino del proyecto: **https://github.com/jhoksanayaneth-dev/ALEYA**
 
-## 1. Cómo usar
-Clona este repositorio o ejecuta directamente desde tu copia local:
+## 1. Cómo traer los nuevos ajustes
+En tu carpeta local `aux-centralizador-aportes`:
 ```cmd
-git clone https://github.com/wcastanedalopez/aux-centralizador-aportes.git
 cd aux-centralizador-aportes
-```
-Para ver en vivo en qué turno va el equipo en cualquier momento:
-```cmd
+git fetch origin
+git pull
 node turno.mjs estado
 ```
 
@@ -17,16 +15,16 @@ node turno.mjs estado
 
 ---
 
-## 2. Secuencia Completa (Turnos 9 al 16 + Cierre)
+## 2. Secuencia Completa · Zona Fundación Aleya 2.0 (Turnos 17 al 20 + Cierre)
 
 | Orden | Ejecuta | Comando | Rama → Destino PR | `Approve` | `Merge` |
 |---|---|---|---|---|---|
-| **1.º** | **Jhoksana** | `node turno.mjs 9` | `features/marco-etico-y-explicabilidad` → `develop` | **William** | **William** |
-| **2.º** | **William** | `node turno.mjs 10` | `features/seguridad-sql-y-zona-fundacion` → `develop` | **Adriana** | **William** |
-| **3.º** | **William** | `node turno.mjs 11` | `release/0.2.0` → **`main`** | **Jhoksana** | **William** |
-| **4.º** | **Adriana** | `node turno.mjs 12` | `features/sistema-diseno-y-zona-publica-v2` → `develop` | **William** | **William** |
-| **5.º** | **Jhoksana** | `node turno.mjs 13` | `features/test-interactivo-voz-y-pausa-v2` → `develop` | **Adriana** | **William** |
-| **6.º** | **Adriana** | `node turno.mjs 14` | `features/catalogo-afinidad-y-postulacion-v2` → `develop` | **William** | **William** |
-| **7.º** | **William** | `node turno.mjs 15` | `features/despliegue-aws-amplify-y-arquitectura` → `develop` | **Adriana** | **William** |
-| **8.º** | **Adriana** | `node turno.mjs 16` | `release/0.3.0` → **`main`** *(CI en verde ✅)* | **William** | **William** |
-| **Final** | **William** | `node turno.mjs cierre` | Alinea `develop` con `0.3.0` y sube tags `v0.1.0`..`v0.3.0` | — | — |
+| **1.º** | **Jhoksana** | `node turno.mjs 17` | `features/motor-triaje-compartido-y-permisos` → `develop` | **William** | **William** |
+| **2.º** | **Adriana** | `node turno.mjs 18` | `features/firma-tactil-y-armazon-nocturno-v2` → `develop` | **William** | **William** |
+| **3.º** | **William** | `node turno.mjs 19` | `features/zona-fundacion-tema-noche-v2` → `develop` | **Adriana** | **William** |
+| **4.º** | **William** | `node turno.mjs 20` | `release/0.4.0` → **`main`** *(esperar CI en verde ✅)* | **Adriana** | **William** |
+| **Final** | **William** | `node turno.mjs cierre` | Alinea `develop` con `0.4.0` y publica tag `v0.4.0` | — | — |
+
+### Títulos para tus 2 Pull Requests:
+- **Turno 19 (`-> develop`):** `feat(v2-fundacion): zona operativa del equipo en tema noche (Semáforo, Acta, Escudo y Publicar)`
+- **Turno 20 (`-> main`):** `chore(release): publicar versión 0.4.0 con zona de fundación en tema noche de Aleya 2.0`

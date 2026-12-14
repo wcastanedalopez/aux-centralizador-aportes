@@ -1,7 +1,0 @@
-{
-  "_nota": "Línea base de CI (build ESTRICTO con variables ficticias): medida el 13-dic-2026 en S4 · D1 con VITE_UI_V2 apagada = 162.61 KB (en S3 ya era 162.40: el S1-S3 la había pasado sin actualizarla; PASO 1 de S4 sumó 0.20 y D1 0.01). lineaBaseDemoKB = build:demo (sin SDK de Supabase), la cifra que vigila npm run revisar-todo para que la V2 no se cuele en la V1 (S3: 103.53; S4: 103.75). PERF-03 sigue abierto (R1): cuando baje, actualiza las dos. Ver D-038.",
-  "presupuestoKB": 120,
-  "lineaBaseKB": 162.61,
-  "lineaBaseDemoKB": 103.75,
-  "toleranciaKB": 0.5
-}
