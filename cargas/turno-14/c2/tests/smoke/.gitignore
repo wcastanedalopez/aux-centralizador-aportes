@@ -1,0 +1,9 @@
+node_modules/
+test-results/
+playwright-report/
+.dist-audit*/
+supabase-local/.temp/
+supabase-local/supabase/.temp/
+supabase-local/supabase/.branches/
+.branches/
+lighthouse/*.html

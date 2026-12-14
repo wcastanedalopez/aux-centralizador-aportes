@@ -1,0 +1,243 @@
+/*
+ * ============================================================================
+ *  ALEYA 2.0 · Estilos de la interfaz V2 (S4 · D1)
+ * ============================================================================
+ *  Solo se carga con VITE_UI_V2=1 (src/app/v2/AppV2.tsx, D-032). Es una
+ *  compilación de Tailwind 4 APARTE de la V1 (src/styles/index.css):
+ *   - no trae preflight (ya lo trae la V1);
+ *   - solo genera las clases que aparecen en src/ui/v2 y src/app/v2;
+ *   - su tema empieza VACÍO de colores y fuentes (--color-*: initial): en la V2
+ *     solo existen los tokens del HANDOFF §1, con sus mismos nombres. Una clase
+ *     como bg-red-500 aquí simplemente no existe (y lo vigila una prueba).
+ *  Tema día (zona pública) y tema noche (equipo): atributo data-tema en el shell.
+ * ============================================================================
+ */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "./fuentes.css";
+@import "../marca/mascota.css";
+
+@source "../";
+@source "../../../app/v2";
+
+@custom-variant noche (&:where([data-tema="noche"], [data-tema="noche"] *));
+
+@theme static {
+  --color-*: initial;
+  --font-*: initial;
+
+  /* 1.1 Tema día */
+  --color-tinta: #16252a;
+  --color-texto-2: #4a5759;
+  --color-texto-3: #6b7476;
+  --color-papel: #faf8f5;
+  --color-superficie: #f3efe9;
+  --color-linea: #e8e2d9;
+  --color-borde-input: #e3dcd2;
+  --color-blanco: #ffffff;
+  --color-laguna-900: #0a3d44;
+  --color-laguna-800: #0c5a66;
+  --color-laguna-700: #0f6b7a;
+  --color-laguna-hover: #0a4f5a;
+  --color-laguna-100: #d6ebec;
+  --color-laguna-50: #eaf4f4;
+  --color-laguna-900-texto: #bfd9db;
+  --color-laguna-900-acento: #ffd3c2;
+  --color-durazno-500: #ff9f7f;
+  --color-durazno-600: #f2865f;
+  --color-durazno-100: #ffe3d6;
+  --color-durazno-100-texto: #4a3a33;
+  --color-durazno-50: #fff1ea;
+  --color-salvia-100: #e3eee6;
+  --color-salvia-700: #3f6b4f;
+  --color-violeta-50: #f1edfa;
+  --color-violeta-700: #4f3d8f;
+  --color-violeta-punto: #7b66c9;
+  --color-ambar-50: #fff2d9;
+  --color-ambar-700: #7a4b00;
+  --color-ambar-capa: #fce0a9;
+  --color-error: #b3261e;
+  --color-error-fondo: #fff7f6;
+  /* Vidrio (encabezados, barras fijas, riel) y sendero del camino a casa (HANDOFF §1 y §7). */
+  --color-vidrio: rgba(255, 255, 255, 0.8);
+  --color-sendero: #d4ccbf;
+
+  /* 1.2 Tema noche */
+  --color-noche: #0e1a1d;
+  --color-noche-1: #14242a;
+  --color-noche-2: #1b2f35;
+  --color-noche-linea: #24393f;
+  --color-noche-texto: #eef5f4;
+  --color-noche-texto-2: #a3b9ba;
+  --color-noche-texto-3: #7f9799;
+  --color-laguna-clara: #7cc7ce;
+  --color-noche-seleccion: #1f363d;
+  --color-noche-seleccion-borde: #2f4a51;
+  --color-noche-capa: rgba(255, 255, 255, 0.1);
+  --color-noche-control: #4a6168;
+  --color-noche-control-apagado: #33494f;
+  --color-durazno-hover-noche: #ffb397;
+
+  /* 1.3 Semáforo (solo zona del equipo, tema noche) */
+  --color-semaforo-verde: #93d9ae;
+  --color-semaforo-verde-fondo: rgba(120, 200, 150, 0.14);
+  --color-semaforo-amarillo: #f2c873;
+  --color-semaforo-amarillo-fondo: rgba(242, 190, 90, 0.14);
+  --color-semaforo-rojo: #ffa595;
+  --color-semaforo-rojo-fondo: rgba(255, 140, 120, 0.14);
+
+  /* Sombras (HANDOFF §1) */
+  --shadow-sombra-1: 0 1px 2px rgba(22, 37, 42, 0.05), 0 8px 24px -12px rgba(22, 37, 42, 0.18);
+  --shadow-sombra-2: 0 1px 2px rgba(22, 37, 42, 0.05), 0 30px 70px -30px rgba(10, 61, 68, 0.45);
+
+  /* 2. Tipografía (ADR: Bricolage Grotesque, Figtree, IBM Plex Mono) */
+  --font-display: "Bricolage Grotesque", "Figtree", system-ui, sans-serif;
+  --font-texto: "Figtree", system-ui, sans-serif;
+  --font-codigo: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* 5. Movimiento */
+  --ease-toque: cubic-bezier(0.2, 0, 0, 1);
+  --ease-entrada: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-rebote: cubic-bezier(0.3, 1.4, 0.5, 1);
+  --ease-firma: cubic-bezier(0.4, 0, 0.2, 1);
+  --animate-pulso: pulso 1.2s ease-in-out infinite;
+  --animate-subir: subir 0.7s var(--ease-entrada) both;
+  --animate-paso: paso 0.45s var(--ease-entrada) both;
+  --animate-hoja: hoja 0.5s var(--ease-entrada) both;
+  --animate-aparecer: aparecer-v2 0.25s var(--ease-toque) both;
+  --animate-segmento: segmento 6s linear both;
+  --animate-acercar: acercar 6.5s linear both;
+  /* S5 · D2 (InicioV4): subrayado que se dibuja (1 s, 0,7 s de espera) y tarjeta que flota. */
+  --animate-trazo: trazo 1s cubic-bezier(0.6, 0, 0.2, 1) 0.7s both;
+  --animate-flotar: flotar 6.5s ease-in-out 2.4s infinite;
+
+  @keyframes pulso {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.55;
+    }
+  }
+  @keyframes subir {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes paso {
+    from {
+      opacity: 0;
+      transform: translateX(24px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes hoja {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes segmento {
+    from {
+      width: 0;
+    }
+    to {
+      width: 100%;
+    }
+  }
+  @keyframes acercar {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.04);
+    }
+  }
+  @keyframes trazo {
+    from {
+      stroke-dasharray: 320;
+      stroke-dashoffset: 320;
+    }
+    to {
+      stroke-dasharray: 320;
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes flotar {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-7px);
+    }
+  }
+  @keyframes aparecer-v2 {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* Base del tema: solo dentro de un shell V2 (data-tema), nunca sobre la V1. */
+@layer base {
+  [data-tema] {
+    font-family: var(--font-texto);
+    -webkit-font-smoothing: antialiased;
+  }
+  [data-tema="dia"] {
+    background-color: var(--color-papel);
+    color: var(--color-tinta);
+    --icono-acento-tema: var(--color-laguna-100);
+  }
+  [data-tema="noche"] {
+    background-color: var(--color-noche);
+    color: var(--color-noche-texto);
+    color-scheme: dark;
+    --icono-acento-tema: var(--color-noche-capa);
+  }
+  [data-tema] :where(h1, h2, h3) {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  [data-tema] :where(p) {
+    text-wrap: pretty;
+  }
+  /* Foco (HANDOFF §1): 2 px laguna-700, separación 3 px. En el tema noche, laguna-clara (D-037). */
+  [data-tema] :focus-visible {
+    outline: 2px solid var(--color-laguna-700);
+    outline-offset: 3px;
+  }
+  [data-tema="noche"] :focus-visible,
+  [data-tema="noche"]:focus-visible {
+    outline-color: var(--color-laguna-clara);
+  }
+}
+
+/* Movimiento reducido (HANDOFF §5): sin animaciones ni transiciones en la V2. */
+@media (prefers-reduced-motion: reduce) {
+  [data-tema],
+  [data-tema] *,
+  [data-tema] *::before,
+  [data-tema] *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

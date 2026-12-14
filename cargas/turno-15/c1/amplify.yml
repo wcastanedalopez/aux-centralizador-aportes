@@ -1,0 +1,43 @@
+# =============================================================================
+#  BUILD EN AWS AMPLIFY HOSTING (A3). Amplify usa este archivo en lugar de los
+#  "Build settings" de la consola para las ramas que lo tienen.
+#
+#  ⚠️ Las variables (VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY del proyecto
+#  DEMO) se configuran en la consola: Hosting → Environment variables.
+#  NUNCA aquí ni en ningún archivo del repositorio.
+#
+#  `npm run build` es ESTRICTO: si faltan esas variables, el build FALLA a
+#  propósito (SEG-04) en vez de publicar la app en Modo Demo con curaduría.
+#
+#  A4: en aleya-demo agrega también VITE_DATOS_FICTICIOS con el valor 1 (y, opcional,
+#  VITE_ESCUDO_COMPARTIDO con el valor 1), en la consola. Sin VITE_DATOS_FICTICIOS el
+#  build FALLA mientras src/config/responsable.ts tenga [PENDIENTE]. En producción,
+#  NUNCA la definas.
+#
+#  PREP-AWS: el código sigue con la interfaz V2 APAGADA por omisión. La demo la enciende
+#  SOLO con la variable de entorno VITE_UI_V2 (valor 1) en la consola de Amplify; este
+#  archivo no la define. Lista completa de variables: docs/DESPLIEGUE-AWS.md.
+#  Caché: `npm ci --cache .npm` deja la caché de npm DENTRO del proyecto (Amplify solo
+#  guarda rutas relativas a la raíz del repositorio, no ~/.npm); es la misma caché de npm.
+# =============================================================================
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        # Node exacto del proyecto (.node-version = 22.12.0); engine-strict falla si no se cumple "engines".
+        - nvm install "$(cat .node-version)"
+        - nvm use "$(cat .node-version)"
+        - node -v && npm -v
+        - npm ci --cache .npm --prefer-offline --engine-strict
+    build:
+      commands:
+        - node -v
+        - npm run build
+  artifacts:
+    baseDirectory: dist
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - .npm/**/*

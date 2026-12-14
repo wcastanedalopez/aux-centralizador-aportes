@@ -1,0 +1,50 @@
+{
+  "name": "aleya-adopcion-etica",
+  "private": true,
+  "version": "0.2.0",
+  "description": "Ecosistema psicométrico de adopción ética, hogares de paso y apadrinamiento animal. Opera exclusivamente en Riohacha (La Guajira) y Armenia (Quindío).",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "ver": "vite --host",
+    "build": "npm run verificar:ciudades && npm run validar:test && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "validar:test": "node scripts/validar-test-psicometrico.mjs",
+    "verificar:ciudades": "node scripts/verificar-ciudades.mjs",
+    "iconos": "node scripts/generar-iconos.mjs",
+    "revisar-todo": "npm run lint && npm run test && npm run test:sql && npm run build",
+    "antes-de-subir": "npm run revisar-todo",
+    "test:sql": "node supabase/tests/red-team-rls.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.118.0",
+    "lucide-react": "1.59.0",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "react-router": "7.18.4"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.5.10",
+    "@eslint/js": "10.0.1",
+    "@tailwindcss/vite": "4.3.3",
+    "@types/node": "24.19.2",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "5.2.0",
+    "eslint": "10.13.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-react-refresh": "0.5.7",
+    "globals": "17.13.0",
+    "tailwindcss": "4.3.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.71.2",
+    "vite": "7.3.7",
+    "vitest": "4.1.12"
+  }
+}

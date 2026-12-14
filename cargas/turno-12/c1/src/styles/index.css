@@ -1,0 +1,94 @@
+/*
+ * Estilos globales (Tailwind CSS v4 · configuración "CSS-first").
+ * En Tailwind v4 NO existe tailwind.config.js: los colores y fuentes de marca
+ * se definen aquí en @theme. Zona segura para la Psicóloga: cambia colores
+ * aquí y toda la app se actualiza.
+ *
+ * Tema CLARO por diseño: la UI oscura del prototipo anterior era ilegible
+ * bajo el sol de mediodía de Riohacha (contraste en exteriores).
+ */
+@import "tailwindcss";
+
+/*
+ * La V1 no lee docs/ (maquetas del rediseño, con miles de clases) ni la V2, que
+ * compila su propia hoja con sus tokens (src/ui/v2/estilos/v2.css · D-035).
+ */
+@source not "../../docs";
+@source not "../ui/v2";
+@source not "../app/v2";
+@source not "../dev";
+
+@theme {
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --color-marca-50: #ecfdf5;
+  --color-marca-100: #d1fae5;
+  --color-marca-500: #10b981;
+  --color-marca-600: #059669;
+  --color-marca-700: #047857;
+  --color-marca-900: #064e3b;
+  --color-arena-50: #fdfaf3;
+  --color-arena-100: #f6efe0;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-arena-50 text-slate-900 antialiased;
+    min-height: 100dvh;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-marca-600;
+  }
+}
+
+/* Clases de componentes reutilizables (@utility permite componerlas con @apply). */
+@utility tarjeta {
+  @apply rounded-3xl border border-slate-200 bg-white shadow-sm;
+}
+@utility boton {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-bold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility boton-primario {
+  @apply boton bg-marca-600 text-white shadow-md shadow-marca-600/20 hover:bg-marca-700;
+}
+@utility boton-secundario {
+  @apply boton border border-slate-300 bg-white text-slate-800 hover:bg-slate-50;
+}
+@utility boton-whatsapp {
+  @apply boton bg-[#25D366] text-slate-950 hover:brightness-95;
+}
+@utility campo {
+  @apply mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-base text-slate-900 placeholder:text-slate-400 focus:border-marca-500 focus:outline-none focus:ring-2 focus:ring-marca-500/30;
+}
+@utility etiqueta {
+  @apply text-sm font-semibold text-slate-700;
+}
+@utility pildora {
+  @apply inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm font-semibold transition;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animar-entrada {
+  animation: aparecer 0.25s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animar-entrada {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

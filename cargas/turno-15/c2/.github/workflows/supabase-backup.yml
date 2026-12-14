@@ -1,0 +1,49 @@
+# Respaldo semanal cifrado con pg_dump y AES-256.
+name: Supabase respaldo semanal cifrado
+
+on:
+  schedule:
+    - cron: "40 9 * * 0" # domingos 4:40 a. m. hora Colombia
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  respaldo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+    steps:
+      - name: Verificar configuración
+        id: cfg
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ] || [ -z "$BACKUP_PASSPHRASE" ]; then
+            echo "::notice::Respaldo no configurado (faltan secretos). Se omite sin error."
+            echo "listo=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "listo=si" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Instalar cliente PostgreSQL 17
+        if: steps.cfg.outputs.listo == 'si'
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
+          sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client-17
+      - name: Volcar, comprimir y cifrar
+        if: steps.cfg.outputs.listo == 'si'
+        run: |
+          set -o pipefail
+          /usr/lib/postgresql/17/bin/pg_dump "$SUPABASE_DB_URL" --no-owner --no-privileges --schema=public --schema=private \
+            | gzip -9 \
+            | openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:BACKUP_PASSPHRASE -out "respaldo-$(date +%F).sql.gz.enc"
+          ls -la respaldo-*.enc
+      - uses: actions/upload-artifact@v4
+        if: steps.cfg.outputs.listo == 'si'
+        with:
+          name: respaldo-supabase-cifrado
+          path: respaldo-*.sql.gz.enc
+          retention-days: 30

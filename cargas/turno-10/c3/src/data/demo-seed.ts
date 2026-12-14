@@ -1,0 +1,268 @@
+/**
+ * DATOS SEMILLA DEL MODO DEMO (ficticios).
+ * Solo Riohacha y Armenia. Las organizaciones son EJEMPLOS: no representan
+ * fundaciones reales, y no tienen WhatsApp real (los botones abren el
+ * selector de contactos de WhatsApp en lugar de escribirle a un desconocido).
+ *
+ * Zona segura para la Psicóloga: puedes cambiar nombres, historias y vectores.
+ */
+import { petIllustration } from "@/lib/pet-illustration";
+import type { ApplicationRecord, OrganizationOption, Pet } from "@/lib/types";
+
+export const DEMO_ORGS: OrganizationOption[] = [
+  { id: "00000000-0000-4000-8000-0000000000a1", name: "Fundación Ejemplo Riohacha (demo)", city: "Riohacha", verified: true },
+  { id: "00000000-0000-4000-8000-0000000000a2", name: "Hogar de Paso Ejemplo Armenia (demo)", city: "Armenia", verified: true },
+];
+
+const [ORG_RIO, ORG_ARM] = DEMO_ORGS as [OrganizationOption, OrganizationOption];
+
+type SeedPet = Omit<Pet, "orgId" | "orgName" | "orgVerified" | "orgWhatsapp" | "photos" | "lqip" | "createdAt" | "source">;
+
+const RAW: SeedPet[] = [
+  {
+    id: "00000000-0000-4000-8000-000000000101",
+    name: "Brisa",
+    species: "PERRO",
+    sex: "HEMBRA",
+    size: "MEDIANO",
+    ageMonths: 36,
+    status: "DISPONIBLE_ADOPCION",
+    city: "Riohacha",
+    donationChannel: "Nequi de la fundación (demo)",
+    isSterilized: true,
+    isVaccinated: true,
+    specialCondition: "Sobreviviente de Ehrlichia, 100% recuperada. Necesita antipulgas al día todo el año.",
+    story: "La encontraron deshidratada cerca del malecón. Hoy es una perra adulta serena que ama las siestas a la sombra y saluda a todos con calma.",
+    requiresEnclosedYard: false,
+    acceptsRemoteSponsorship: true,
+    vector: { E: 2, S: 3, T: 1, F: 2, C: 5 },
+  },
+  {
+    id: "00000000-0000-4000-8000-000000000102",
+    name: "Arena",
+    species: "PERRO",
+    sex: "HEMBRA",
+    size: "PEQUENO",
+    ageMonths: 10,
+    status: "EN_RECUPERACION_APADRINABLE",
+    city: "Riohacha",
+    donationChannel: "Nequi de la fundación (demo)",
+    isSterilized: false,
+    isVaccinated: true,
+    specialCondition: "Últimas 3 semanas de tratamiento de piel y hemoparásitos. Busca padrinos o un hogar paciente.",
+    story: "Dulce y curiosa. Su tratamiento cuesta lo que cuesta un almuerzo a la semana: con 4 padrinos lo terminamos.",
+    requiresEnclosedYard: false,
+    acceptsRemoteSponsorship: true,
+    vector: { E: 2, S: 4, T: 3, F: 4, C: 4 },
+  },
+  {
+    id: "00000000-0000-4000-8000-000000000103",
+    name: "Mango",
+    species: "PERRO",
+    sex: "MACHO",
+    size: "MEDIANO",
+    ageMonths: 8,
+    status: "URGENTE_HOGAR_PASO",
+    city: "Riohacha",
+    donationChannel: "Nequi de la fundación (demo)",
+    isSterilized: true,
+    isVaccinated: true,
+    specialCondition: "Ansiedad si queda solo más de 6 horas.",
+    story: "Cachorro noble y juguetón. Necesita con urgencia un hogar de paso donde trabajen desde casa mientras aparece su familia definitiva.",
+    requiresEnclosedYard: false,
+    acceptsRemoteSponsorship: true,
+    vector: { E: 4, S: 5, T: 3, F: 2, C: 5 },
+  },
+  {
+    id: "00000000-0000-4000-8000-000000000104",
+    name: "Sol",
+    species: "GATO",
+    sex: "HEMBRA",
+    size: "PEQUENO",
+    ageMonths: 24,
+    status: "DISPONIBLE_ADOPCION",
+    city: "Riohacha",
+    donationChannel: null,
+    isSterilized: true,
+    isVaccinated: true,
+    specialCondition: null,
+    story: "Gata independiente y limpia, usa el arenero sin falla. Le encanta la brisa de la tarde en una ventana con malla.",
+    requiresEnclosedYard: false,
+    acceptsRemoteSponsorship: false,
+    vector: { E: 2, S: 2, T: 1, F: 2, C: 3 },
+  },
+  {
+    id: "00000000-0000-4000-8000-000000000201",
+    name: "Tinto",
+    species: "PERRO",
+    sex: "MACHO",
+    size: "MEDIANO",
+    ageMonths: 96,
+    status: "DISPONIBLE_ADOPCION",
+    city: "Armenia",
+    donationChannel: "Daviplata del hogar de paso (demo)",
+    isSterilized: true,
+    isVaccinated: true,
+    specialCondition: "Senior: control veterinario cada 6 meses.",
+    story: "Su familia se fue del país y no pudo llevarlo. Es un abuelo tranquilo, perfecto para apartamento y paseos cortos bajo la lluvia.",
+    requiresEnclosedYard: false,
+    acceptsRemoteSponsorship: true,
+    vector: { E: 1, S: 3, T: 1, F: 3, C: 4 },
+  },
+  {
+    id: "00000000-0000-4000-8000-000000000202",
+    name: "Guadua",
+    species: "PERRO",
+    sex: "HEMBRA",
+    size: "GRANDE",
+    ageMonths: 18,
+    status: "DISPONIBLE_ADOPCION",
+    city: "Armenia",
+    donationChannel: "Daviplata del hogar de paso (demo)",
+    isSterilized: true,
+    isVaccinated: true,
+    specialCondition: null,
+    story: "Abandonada en una vereda cafetera. Tiene muchísima energía, ama correr y necesita una familia deportista con patio cerrado.",
+    requiresEnclosedYard: true,
+    acceptsRemoteSponsorship: true,
+    vector: { E: 5, S: 4, T: 3, F: 3, C: 4 },
+  },
+  {
+    id: "00000000-0000-4000-8000-000000000203",
+    name: "Niebla",
+    species: "GATO",
+    sex: "HEMBRA",
+    size: "PEQUENO",
+    ageMonths: 48,
+    status: "DISPONIBLE_ADOPCION",
+    city: "Armenia",
+    donationChannel: null,
+    isSterilized: true,
+    isVaccinated: true,
+    specialCondition: "Tímida con niños pequeños y con otros animales: debe ser gata única.",
+    story: "Su cuidadora falleció. Es serena y cariñosa con adultos tranquilos; necesita mallas en ventanas.",
+    requiresEnclosedYard: false,
+    acceptsRemoteSponsorship: true,
+    vector: { E: 1, S: 2, T: 2, F: 2, C: 1 },
+  },
+  {
+    id: "00000000-0000-4000-8000-000000000204",
+    name: "Pancha",
+    species: "PERRO",
+    sex: "HEMBRA",
+    size: "PEQUENO",
+    ageMonths: 4,
+    status: "EN_RECUPERACION_APADRINABLE",
+    city: "Armenia",
+    donationChannel: "Daviplata del hogar de paso (demo)",
+    isSterilized: false,
+    isVaccinated: false,
+    specialCondition: "Recuperándose de desnutrición. Esterilización programada al cumplir 6 meses.",
+    story: "Cachorra rescatada bajo la lluvia. Ya come sola y juega; busca padrinos para sus vacunas y su esterilización.",
+    requiresEnclosedYard: false,
+    acceptsRemoteSponsorship: true,
+    vector: { E: 4, S: 4, T: 3, F: 4, C: 5 },
+  },
+];
+
+export const DEMO_PETS: Pet[] = RAW.map((p, i) => {
+  const org = p.city === "Riohacha" ? ORG_RIO : ORG_ARM;
+  return {
+    ...p,
+    orgId: org.id,
+    orgName: org.name,
+    orgVerified: org.verified,
+    orgWhatsapp: null,
+    photos: [petIllustration(p.species, p.id)],
+    lqip: null,
+    createdAt: new Date(Date.UTC(2026, 9, 10 + i)).toISOString(),
+    source: "DEMO",
+  };
+});
+
+/** Solicitudes de ejemplo para que el Semáforo tenga los 3 colores desde el minuto cero. */
+export const DEMO_APPLICATIONS: ApplicationRecord[] = (() => {
+  const brisa = DEMO_PETS[0]!;
+  const niebla = DEMO_PETS[6]!;
+  const mango = DEMO_PETS[2]!;
+  const base = (pet: Pet) => ({
+    petId: pet.id,
+    petName: pet.name,
+    petCity: pet.city,
+    petPhoto: pet.photos[0] ?? null,
+    petVector: pet.vector,
+    petRequiresYard: pet.requiresEnclosedYard,
+    petSpecies: pet.species,
+    petSpecialCondition: pet.specialCondition,
+    shieldFlag: false,
+    shieldSeverity: null,
+    spamSuspect: false,
+    notes: null,
+    source: "DEMO" as const,
+  });
+  return [
+    {
+      ...base(brisa),
+      id: "00000000-0000-4000-8000-000000000301",
+      createdAt: new Date(Date.UTC(2026, 9, 18, 15, 0)).toISOString(),
+      type: "ADOPCION",
+      status: "FILTRO_VERDE",
+      applicantName: "Persona de ejemplo 1",
+      applicantWhatsapp: "3000000101",
+      applicantCity: "Riohacha",
+      housing: { housingType: "CASA_CON_PATIO", isRented: false, hasLandlordPermission: true, hasSafetyNets: false },
+      answers: {
+        q1_frustracion_adaptacion: "q1_a",
+        q2_presencia_diaria: "q2_b",
+        q3_imprevisto_veterinario: "q3_b",
+        q4_vivienda_dos_anos: "q4_a",
+        q5_ritmo_de_vida: "q5_c",
+        q6_hogar_convivencia: "q6_c",
+        q7_compromiso_etico: "q7_a",
+      },
+    },
+    {
+      ...base(niebla),
+      id: "00000000-0000-4000-8000-000000000302",
+      createdAt: new Date(Date.UTC(2026, 9, 18, 17, 30)).toISOString(),
+      type: "ADOPCION",
+      status: "FILTRO_AMARILLO",
+      applicantName: "Persona de ejemplo 2",
+      applicantWhatsapp: "3000000102",
+      applicantCity: "Armenia",
+      housing: { housingType: "APARTAMENTO", isRented: true, hasLandlordPermission: true, hasSafetyNets: false },
+      answers: {
+        q1_frustracion_adaptacion: "q1_b",
+        q2_presencia_diaria: "q2_c",
+        q3_imprevisto_veterinario: "q3_b",
+        q4_vivienda_dos_anos: "q4_b",
+        q5_ritmo_de_vida: "q5_c",
+        q6_hogar_convivencia: "q6_a",
+        q7_compromiso_etico: "q7_b",
+      },
+    },
+    {
+      ...base(mango),
+      id: "00000000-0000-4000-8000-000000000303",
+      createdAt: new Date(Date.UTC(2026, 9, 18, 19, 10)).toISOString(),
+      // S2 · DOM-02: rechaza la esterilización (q7_d, bandera de bienestar) → solo puede apadrinar.
+      type: "APADRINAMIENTO",
+      status: "FILTRO_ROJO",
+      applicantName: "Persona de ejemplo 3",
+      applicantWhatsapp: "3000000001",
+      applicantCity: "Armenia",
+      housing: { housingType: "APARTAMENTO", isRented: true, hasLandlordPermission: false, hasSafetyNets: false },
+      answers: {
+        q1_frustracion_adaptacion: "q1_d",
+        q2_presencia_diaria: "q2_c",
+        q3_imprevisto_veterinario: "q3_c",
+        q4_vivienda_dos_anos: "q4_c",
+        q5_ritmo_de_vida: "q5_c",
+        q6_hogar_convivencia: "q6_a",
+        q7_compromiso_etico: "q7_d",
+      },
+      shieldFlag: true,
+      shieldSeverity: "INTENTO_REPRODUCCION_COMERCIAL",
+    },
+  ];
+})();

@@ -1,0 +1,6 @@
+/*
+ * Hoja de la galería /__v2 (solo desarrollo): la de la V2 más las clases de la galería.
+ * La V2 de producción no lee esta carpeta (v2.css no la incluye en @source).
+ */
+@import "../../ui/v2/estilos/v2.css";
+@source "./";

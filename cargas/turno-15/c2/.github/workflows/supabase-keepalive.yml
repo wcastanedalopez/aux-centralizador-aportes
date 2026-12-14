@@ -1,0 +1,71 @@
+# Latido periódico mediante RPC heartbeat() para mantener activo el proyecto en Supabase Free.
+name: Supabase keep-alive (anti-pausa)
+
+on:
+  schedule:
+    - cron: "17 13 */5 * *" # días 1, 6, 11, 16, 21, 26 y 31 a las 8:17 a. m. hora Colombia
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: supabase-keepalive
+  cancel-in-progress: false
+
+jobs:
+  latido:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Latido a la base de datos (RPC heartbeat)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "::error::Faltan los secretos SUPABASE_URL y/o SUPABASE_ANON_KEY."
+            exit 1
+          fi
+          code=000
+          for intento in 1 2 3; do
+            code=$(curl -sS -o respuesta.json -w '%{http_code}' -X POST "$SUPABASE_URL/rest/v1/rpc/heartbeat" \
+              -H "apikey: $SUPABASE_ANON_KEY" -H "Content-Type: application/json" -d '{}' || echo 000)
+            if [ "$code" = "200" ]; then break; fi
+            echo "Intento $intento falló con HTTP $code; reintento en 30 s…"
+            sleep 30
+          done
+          echo "Respuesta: $(cat respuesta.json 2>/dev/null)"
+          if [ "$code" != "200" ]; then
+            echo "::error::El latido falló (HTTP $code). Si el proyecto ya está pausado, restáuralo desde el dashboard de Supabase."
+            exit 1
+          fi
+
+      - name: Latido al proyecto de DEMO (opcional, A3)
+        env:
+          DEMO_SUPABASE_URL: ${{ secrets.DEMO_SUPABASE_URL }}
+          DEMO_SUPABASE_ANON_KEY: ${{ secrets.DEMO_SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$DEMO_SUPABASE_URL" ] || [ -z "$DEMO_SUPABASE_ANON_KEY" ]; then
+            echo "::notice::Sin proyecto de demo configurado (DEMO_SUPABASE_URL / DEMO_SUPABASE_ANON_KEY). Se omite."
+            exit 0
+          fi
+          code=000
+          for intento in 1 2 3; do
+            code=$(curl -sS -o respuesta-demo.json -w '%{http_code}' -X POST "$DEMO_SUPABASE_URL/rest/v1/rpc/heartbeat" \
+              -H "apikey: $DEMO_SUPABASE_ANON_KEY" -H "Content-Type: application/json" -d '{}' || echo 000)
+            if [ "$code" = "200" ]; then break; fi
+            echo "Intento $intento falló con HTTP $code; reintento en 30 s…"
+            sleep 30
+          done
+          echo "Respuesta demo: $(cat respuesta-demo.json 2>/dev/null)"
+          if [ "$code" != "200" ]; then
+            echo "::error::El latido al proyecto de DEMO falló (HTTP $code)."
+            exit 1
+          fi
+
+      - name: Mantener este workflow habilitado (regla de 60 días de GitHub)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/supabase-keepalive.yml/enable"

@@ -1,0 +1,163 @@
+{
+  "_instrucciones": [
+    "ZONA SEGURA PARA LA PSICÓLOGA: puedes editar textos (title, scenario, cityContext, text) sin miedo.",
+    "Si cambias números (impact, weights, thresholds) ejecuta: npm run validar:test  (te dirá en español si algo quedó mal).",
+    "Cada opción solo puede impactar las dimensiones E, S, T, F, C con enteros de 1 a 5.",
+    "Los 'flags' deben existir en la sección 'flags'. No borres los 'id' de preguntas u opciones ya publicados: las solicitudes guardadas los referencian.",
+    "En 'scenario' puedes usar {ciudad} y {contexto}; {contexto} se reemplaza por cityContext según la ciudad elegida (Riohacha o Armenia)."
+  ],
+  "version": "2.0.0-riohacha-armenia",
+  "status": "BORRADOR_PENDIENTE_VALIDACION_DE_CAMPO",
+  "clinicalAuthor": "Co-Dirección de Psicometría y Bienestar Animal",
+  "dimensions": {
+    "E": { "label": "Vitalidad y rutina física", "low": "Hogar sereno, paseos cortos", "high": "Muy activo, paseos largos diarios" },
+    "S": { "label": "Presencia y compañía en casa", "low": "Casa sola 8-10 h al día", "high": "Siempre hay alguien en casa" },
+    "T": { "label": "Tolerancia a la frustración y paciencia de adaptación", "low": "Busca un animal ya educado", "high": "Alta resiliencia ante daños, miedos y retrocesos" },
+    "F": { "label": "Holgura económica para imprevistos veterinarios", "low": "Presupuesto ajustado al básico", "high": "Puede cubrir urgencias y tratamientos" },
+    "C": { "label": "Complejidad del hogar (niños, adultos mayores, otras mascotas, visitas)", "low": "Solo adultos, sin otras mascotas", "high": "Niños pequeños y/u otras mascotas" }
+  },
+  "matching": {
+    "weights": { "E": 0.25, "S": 0.25, "T": 0.2, "F": 0.15, "C": 0.15 },
+    "thresholds": { "green": 75, "yellow": 55 },
+    "penaltyPerPoint": { "E": 22, "S": 30, "T": 32, "F": 35, "C": 40 },
+    "yardInApartmentPenalty": 20,
+    "specialNeedsOpennessBonus": 5,
+    "householdKnockoutGap": 3
+  },
+  "flags": {
+    "SIN_PERMISO_VIVIENDA": {
+      "severity": "BLOQUEO",
+      "adopterMessage": "Antes de adoptar necesitas el permiso del propietario o el acuerdo de todas las personas de tu hogar. Cuando lo tengas, repite el test y se desbloquea.",
+      "foundationMessage": "Vive en arriendo sin permiso confirmado o con un conviviente en desacuerdo (primera causa de devolución)."
+    },
+    "RECHAZA_ESTERILIZACION": {
+      "severity": "BLOQUEO",
+      "adopterMessage": "Las fundaciones entregan animales esterilizados o con compromiso de esterilización: es la forma de no aumentar el abandono.",
+      "foundationMessage": "Rechaza la esterilización: riesgo de reproducción o criadero (Ley 1774)."
+    },
+    "RECHAZA_SEGUIMIENTO": {
+      "severity": "BLOQUEO",
+      "adopterMessage": "El seguimiento de 90 días protege tanto al animal como a ti durante la adaptación. Es parte innegociable de la adopción ética.",
+      "foundationMessage": "Rechaza el seguimiento post-adopción (opacidad)."
+    },
+    "TENENCIA_AISLADA": {
+      "severity": "BLOQUEO",
+      "adopterMessage": "Un animal rescatado necesita vivir con su familia, no aislado cuidando un lugar. Si buscas ayudar, apadrinar es una gran opción.",
+      "foundationMessage": "Busca un animal para cuidar un lote o patio sin integrarlo a la familia (tenencia instrumental)."
+    },
+    "PROYECCION_MUDANZA_CORTA": {
+      "severity": "REDIRECCION",
+      "adopterMessage": "Si te mudarás pronto, ser Hogar de Paso por 1 a 3 meses salva una vida sin el riesgo de una separación futura.",
+      "foundationMessage": "Planea mudarse de ciudad o país en menos de un año sin certeza de llevar al animal."
+    },
+    "INESTABILIDAD_HORARIA": {
+      "severity": "REDIRECCION",
+      "adopterMessage": "Con horarios muy cambiantes, apadrinar o ayudar como voluntario puede encajar mejor con tu vida hoy.",
+      "foundationMessage": "Horarios muy cambiantes y viajes frecuentes sin red de apoyo fija."
+    },
+    "SIN_CAPACIDAD_SOSTENIMIENTO": {
+      "severity": "REDIRECCION",
+      "adopterMessage": "Puedes ser Hogar de Paso con gastos cubiertos por padrinos: así ayudas sin poner en riesgo tu economía.",
+      "foundationMessage": "Sin ingresos para alimento o urgencias; dependería de la fundación."
+    },
+    "BAJA_TOLERANCIA_CRITICA": {
+      "severity": "REDIRECCION",
+      "adopterMessage": "La adaptación trae accidentes y daños los primeros días. Si hoy no te sientes con paciencia para eso, apadrinar es una forma real de ayudar.",
+      "foundationMessage": "Declara que devolvería al animal ante daños de adaptación (alto riesgo de devolución temprana)."
+    },
+    "CONFLICTO_TERRITORIAL": {
+      "severity": "ALERTA",
+      "adopterMessage": "Integrar un animal nuevo con otra mascota reactiva requiere presentación gradual guiada por la fundación.",
+      "foundationMessage": "Tiene en casa una mascota dominante o reactiva con animales extraños: exigir presentación gradual."
+    }
+  },
+  "questions": [
+    {
+      "id": "q1_frustracion_adaptacion",
+      "title": "El reto de los primeros días",
+      "scenario": "Llevas 10 días con tu nueva mascota en {ciudad}. Llegas a las 7:30 PM, cansado(a), y encuentras que por ansiedad rompió unos zapatos que te gustaban y se orinó fuera de su lugar. Siendo 100% honesto(a) con tu energía de hoy, ¿qué se parece más a tu reacción real?",
+      "cityContext": {},
+      "options": [
+        { "id": "q1_a", "text": "Sé que las primeras semanas son de adaptación: limpio con calma, reviso si le faltó paseo o juego antes de salir y ajusto la rutina de mañana.", "impact": { "T": 5 }, "tag": "ALTA_RESILIENCIA_CONDUCTUAL", "flags": [] },
+        { "id": "q1_b", "text": "Me frustro en el momento y le llamo la atención con firmeza, aunque al rato se me pasa y seguimos.", "impact": { "T": 3 }, "tag": "TOLERANCIA_MEDIA", "flags": [] },
+        { "id": "q1_c", "text": "Me estresaría bastante porque valoro el orden; por eso prefiero desde el inicio un animal adulto tranquilo que ya tenga hábitos.", "impact": { "T": 2 }, "tag": "PREFIERE_ADULTOS_SERENOS", "flags": [] },
+        { "id": "q1_d", "text": "Sentiría que me equivoqué y que no tengo tiempo ni paciencia para daños en casa; pediría a la fundación que lo reciba de nuevo.", "impact": { "T": 1 }, "tag": "ALTO_RIESGO_DEVOLUCION_TEMPRANA", "flags": ["BAJA_TOLERANCIA_CRITICA"] }
+      ]
+    },
+    {
+      "id": "q2_presencia_diaria",
+      "title": "Un martes cualquiera",
+      "scenario": "Olvidemos vacaciones y fines de semana. Un martes normal de trabajo o estudio, ¿cómo es el movimiento en tu casa entre las 7:00 AM y las 6:00 PM?",
+      "cityContext": {},
+      "options": [
+        { "id": "q2_a", "text": "Trabajo desde casa o siempre hay alguien de la familia; el animal estaría acompañado casi todo el día.", "impact": { "S": 5, "E": 4 }, "tag": "ACOMPANAMIENTO_PERMANENTE", "flags": [] },
+        { "id": "q2_b", "text": "Queda solo en bloques de unas 4 horas (volvemos al mediodía) y le dedicamos una hora fija de paseo o juego en la mañana y en la noche.", "impact": { "S": 4, "E": 5 }, "tag": "EQUILIBRIO_ACTIVO", "flags": [] },
+        { "id": "q2_c", "text": "La casa queda sola entre 8 y 10 horas seguidas de lunes a viernes; en la noche buscamos descansar con un paseo corto.", "impact": { "S": 1, "E": 2 }, "tag": "IDEAL_ANIMALES_INDEPENDIENTES", "flags": [] },
+        { "id": "q2_d", "text": "Mis horarios cambian mucho cada semana y viajo seguido sin tener con quién dejarlo de forma fija.", "impact": { "S": 1, "E": 1 }, "tag": "SUGERIR_APADRINAMIENTO", "flags": ["INESTABILIDAD_HORARIA"] }
+      ]
+    },
+    {
+      "id": "q3_imprevisto_veterinario",
+      "title": "Un imprevisto veterinario",
+      "scenario": "{contexto} Si en dos meses el veterinario te dice que tu mascota necesita exámenes y tratamiento por $280.000 COP, además de su comida del mes, ¿cómo impacta tu economía?",
+      "cityContext": {
+        "Riohacha": "En Riohacha el calor hace que las garrapatas y la Ehrlichia estén presentes todo el año.",
+        "Armenia": "En Armenia las lluvias y el frío de la noche traen con frecuencia cuadros respiratorios y digestivos."
+      },
+      "options": [
+        { "id": "q3_a", "text": "Tengo un fondo de imprevistos o margen mensual para cubrirlo de inmediato sin afectar mis gastos básicos.", "impact": { "F": 5 }, "tag": "SOLVENCIA_ALTA", "flags": [] },
+        { "id": "q3_b", "text": "No me sobra, pero lo cubro ajustando otros gastos de ese mes o con apoyo de mi familia.", "impact": { "F": 3 }, "tag": "SOLVENCIA_MEDIA", "flags": [] },
+        { "id": "q3_c", "text": "Puedo garantizar su comida y vacunas anuales, pero un gasto repentino de $280.000 se sale de mi presupuesto.", "impact": { "F": 2 }, "tag": "SOLVENCIA_BASICA", "flags": [] },
+        { "id": "q3_d", "text": "Hoy no tengo ingresos fijos; si se enferma tendría que pedirle a la fundación que lo cubra.", "impact": { "F": 1 }, "tag": "REDIRIGIR_HOGAR_DE_PASO_BECADO", "flags": ["SIN_CAPACIDAD_SOSTENIMIENTO"] }
+      ]
+    },
+    {
+      "id": "q4_vivienda_dos_anos",
+      "title": "Tu vivienda en los próximos 2 años",
+      "scenario": "Las mudanzas y los problemas con el arrendador son la primera causa de abandono en Colombia. Pensando en donde vives hoy en {ciudad} y en tus planes para los próximos 2 años, ¿cuál es tu situación real?",
+      "cityContext": {},
+      "options": [
+        { "id": "q4_a", "text": "Vivo en vivienda propia o familiar y todas las personas de la casa están de acuerdo con la adopción.", "impact": {}, "housing": { "isRented": false, "hasLandlordPermission": true }, "tag": "ESTABILIDAD_HABITACIONAL_ALTA", "flags": [] },
+        { "id": "q4_b", "text": "Vivo en arriendo con permiso explícito para mascotas y, si me mudo, solo busco lugares que las acepten.", "impact": {}, "housing": { "isRented": true, "hasLandlordPermission": true }, "tag": "ARRIENDO_CON_PERMISO", "flags": [] },
+        { "id": "q4_c", "text": "Vivo en arriendo y aún no le he preguntado al dueño, o alguien de mi casa todavía no está convencido.", "impact": {}, "housing": { "isRented": true, "hasLandlordPermission": false }, "tag": "PERMISO_PENDIENTE", "flags": ["SIN_PERMISO_VIVIENDA"] },
+        { "id": "q4_d", "text": "Planeo mudarme de ciudad o de país en menos de un año y no sé si podré llevarlo conmigo.", "impact": {}, "tag": "CANDIDATO_HOGAR_DE_PASO_TEMPORAL", "flags": ["PROYECCION_MUDANZA_CORTA"] }
+      ]
+    },
+    {
+      "id": "q5_ritmo_de_vida",
+      "title": "Tu ritmo de vida",
+      "scenario": "¿Cómo te imaginas un fin de semana normal con tu futuro compañero en {ciudad}?",
+      "cityContext": {},
+      "options": [
+        { "id": "q5_a", "text": "Soy muy activo(a): caminatas largas, trotar o salir al aire libre; quiero un compañero que me siga el ritmo.", "impact": { "E": 5 }, "tag": "ESTILO_DEPORTIVO", "flags": [] },
+        { "id": "q5_b", "text": "Paseos de 30 a 40 minutos para que olfatee y juegue, combinados con tardes tranquilas en casa.", "impact": { "E": 3 }, "tag": "ESTILO_EQUILIBRADO", "flags": [] },
+        { "id": "q5_c", "text": "Planes muy caseros: películas, lectura o trabajo en el computador con un compañero sereno al lado.", "impact": { "E": 1 }, "tag": "ESTILO_SERENO", "flags": [] },
+        { "id": "q5_d", "text": "Lo quiero principalmente para que cuide el patio o un lote, afuera, sin entrar a la zona de la familia.", "impact": { "E": 2, "S": 1 }, "tag": "TENENCIA_UTILITARIA", "flags": ["TENENCIA_AISLADA"] }
+      ]
+    },
+    {
+      "id": "q6_hogar_convivencia",
+      "title": "Quiénes viven contigo",
+      "scenario": "¿Quiénes conviven hoy bajo tu mismo techo y cómo es la dinámica de la casa?",
+      "cityContext": {},
+      "options": [
+        { "id": "q6_a", "text": "Solo adultos (vivo solo/a, en pareja o familia adulta) y no tenemos otras mascotas; el ambiente es tranquilo y predecible.", "impact": { "C": 1 }, "tag": "HOGAR_SANTUARIO", "flags": [] },
+        { "id": "q6_b", "text": "Somos adultos y ya tenemos otro perro o gato sociable, vacunado y esterilizado.", "impact": { "C": 3 }, "tag": "REQUIERE_SOCIABILIDAD_CON_ANIMALES", "flags": [] },
+        { "id": "q6_c", "text": "Hay niños menores de 8 años o adultos mayores, y recibimos visitas con frecuencia.", "impact": { "C": 5 }, "tag": "REQUIERE_SOCIABILIDAD_MAXIMA", "flags": [] },
+        { "id": "q6_d", "text": "Tenemos otra mascota que suele ser dominante o reactiva con animales que no conoce.", "impact": { "C": 5 }, "tag": "RIESGO_CONFLICTO_TERRITORIAL", "flags": ["CONFLICTO_TERRITORIAL"] }
+      ]
+    },
+    {
+      "id": "q7_compromiso_etico",
+      "title": "Tu compromiso desde el primer día",
+      "scenario": "Muchos animales rescatados en {ciudad} tienen una historia de superación. ¿Cuál de estos compromisos asumirías de verdad desde el primer día?",
+      "cityContext": {},
+      "options": [
+        { "id": "q7_a", "text": "Estoy abierto(a) a un adulto, criollo o con una condición especial controlada, y enviaré fotos de seguimiento durante 3 meses.", "impact": { "T": 5 }, "tag": "ABIERTO_CASOS_ESPECIALES", "flags": [] },
+        { "id": "q7_b", "text": "Prefiero un animal sano, pero me comprometo con su esterilización, vacunas, mallas (si es gato) y el seguimiento.", "impact": { "T": 4 }, "tag": "COMPROMISO_ETICO_COMPLETO", "flags": [] },
+        { "id": "q7_c", "text": "Solo me interesa un cachorro muy pequeño o de raza, y me incomoda que la fundación me pida fotos o seguimiento.", "impact": { "T": 1 }, "tag": "OPACIDAD_POST_ADOPCION", "flags": ["RECHAZA_SEGUIMIENTO"] },
+        { "id": "q7_d", "text": "No quiero que esté esterilizado porque me gustaría que tuviera crías más adelante.", "impact": { "T": 1 }, "tag": "RIESGO_REPRODUCCION", "flags": ["RECHAZA_ESTERILIZACION"] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "aleya-smoke-auditoria",
+  "private": true,
+  "type": "module",
+  "description": "Smoke tests de auditoría (aislados del package.json raíz). No forman parte del build.",
+  "scripts": {
+    "smoke": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0"
+  }
+}
