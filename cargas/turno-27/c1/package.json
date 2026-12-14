@@ -1,7 +1,7 @@
 {
   "name": "aleya-adopcion-etica",
   "private": true,
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Ecosistema psicométrico de adopción ética, hogares de paso y apadrinamiento animal. Opera exclusivamente en Riohacha (La Guajira) y Armenia (Quindío).",
   "type": "module",
   "engines": {

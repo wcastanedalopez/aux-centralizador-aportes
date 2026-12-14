@@ -8,6 +8,7 @@
  * Sin "Desparasitado", sin "Guardar borrador", sin "Con otros perros", sin 3 anchos/object-position: PENDIENTES (ADR + esquema).
  */
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useApp } from "@/app/AppContext";
 import { CITY_INFO } from "@/config/brand";
 import { ARCHETYPES, PET_DIMENSION_COPY, QUICK_TAGS } from "@/data/quick-tags";
 import { newId } from "@/lib/ids";
@@ -22,6 +23,7 @@ import {
   etiquetaCiudad,
   historiaAutomatica,
   MAX_FOTOS,
+  organizacionElegida,
   puedeGuardarAnimal,
   type BorradorTexto,
 } from "@/lib/publicar-borrador";
@@ -166,6 +168,7 @@ function VistaPrevia({ d, org, historia, foto }: { d: BorradorTexto; org: Organi
 
 export default function PublicarV2() {
   const { membership, porSubir, enLinea, sincronizar, sincronizando, subidos } = useContextoEquipo();
+  const { city } = useApp();
   const [orgs, setOrgs] = useState<OrganizationOption[]>([]);
   const [d, setD] = useState<BorradorTexto>(() => ({ ...BORRADOR_VACIO, ...readJSON<Partial<BorradorTexto>>(CLAVE_BORRADOR, {}) }));
   const [fotos, setFotos] = useState<FotoLocal[]>([]);
@@ -183,7 +186,7 @@ export default function PublicarV2() {
   }, []);
   const visibles = fijaOrg ? orgs.filter((o) => o.id === fijaOrg) : orgs;
   const orgId = fijaOrg ?? d.orgId ?? "";
-  const org = orgs.find((o) => o.id === orgId) ?? null;
+  const org = organizacionElegida({ orgs, membership, orgIdBorrador: d.orgId, ciudadRespaldo: city ?? "Riohacha" });
 
   useEffect(() => {
     writeJSON(CLAVE_BORRADOR, d);
