@@ -1,0 +1,97 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >-
+  Aleya · revisión de fotos con IA (sesión AWS-IA). Una HTTP API con POST /revisar-foto que llama a una Lambda;
+  la Lambda usa Amazon Rekognition (siempre) y Amazon Bedrock con Nova Lite (opcional, apagado por defecto).
+  La foto nunca se guarda ni se escribe en los registros.
+
+# Región prevista: us-east-2 (Ohio). Se elige al desplegar (sam deploy --guided), no se fija aquí.
+
+Parameters:
+  AllowedOrigin:
+    Type: String
+    Description: >-
+      Único origen que puede llamar a la API desde un navegador (CORS). Sin barra final, p. ej. https://main.xxxx.amplifyapp.com
+    AllowedPattern: "^https?://[A-Za-z0-9.-]+(:[0-9]{1,5})?$"
+    ConstraintDescription: Debe ser un origen completo sin barra final ni comodines (https://dominio).
+  UsarBedrock:
+    Type: String
+    Default: "false"
+    AllowedValues:
+      - "true"
+      - "false"
+    Description: >-
+      "true" = Nova Lite genera la descripción de la foto (consume créditos de Bedrock). "false" = solo una plantilla de texto.
+
+Resources:
+  # Registros de la función: se borran solos a los 7 días. La Lambda nunca escribe la imagen en ellos.
+  RevisarFotoLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${AWS::StackName}-revisar-foto"
+      RetentionInDays: 7
+
+  # Sin autorización a propósito (la app no tiene sesión de AWS): la defensa es el límite de solicitudes y el CORS.
+  HttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins:
+          - !Ref AllowedOrigin
+        AllowMethods:
+          - POST
+        AllowHeaders:
+          - content-type
+        MaxAge: 600
+      DefaultRouteSettings:
+        ThrottlingRateLimit: 2
+        ThrottlingBurstLimit: 5
+
+  RevisarFotoFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub "${AWS::StackName}-revisar-foto"
+      Description: Revisa una foto (JPEG o PNG, máx. 1,5 MB) con Rekognition y, si se activa, Nova Lite.
+      CodeUri: src/
+      Handler: revisar-foto.handler
+      Runtime: nodejs22.x
+      Architectures:
+        - arm64
+      MemorySize: 256
+      Timeout: 10
+      Environment:
+        Variables:
+          ALLOWED_ORIGIN: !Ref AllowedOrigin
+          USAR_BEDROCK: !Ref UsarBedrock
+      LoggingConfig:
+        LogGroup: !Ref RevisarFotoLogGroup
+      Policies:
+        - Version: "2012-10-17"
+          Statement:
+            # Rekognition no admite permisos por recurso: "*" es lo único posible, pero solo estas dos acciones.
+            - Effect: Allow
+              Action:
+                - rekognition:DetectLabels
+                - rekognition:DetectModerationLabels
+              Resource: "*"
+            # Bedrock: solo Nova Lite, por el perfil de inferencia "us." y el modelo base en las 3 regiones a las que enruta.
+            - Effect: Allow
+              Action:
+                - bedrock:InvokeModel
+              Resource:
+                - !Sub "arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/us.amazon.nova-lite-v1:0"
+                - !Sub "arn:${AWS::Partition}:bedrock:us-east-1::foundation-model/amazon.nova-lite-v1:0"
+                - !Sub "arn:${AWS::Partition}:bedrock:us-east-2::foundation-model/amazon.nova-lite-v1:0"
+                - !Sub "arn:${AWS::Partition}:bedrock:us-west-2::foundation-model/amazon.nova-lite-v1:0"
+      Events:
+        RevisarFoto:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /revisar-foto
+            Method: POST
+
+Outputs:
+  ApiUrl:
+    Description: URL completa del POST. Es el valor de VITE_IA_FOTO_URL en Amplify.
+    Value: !Sub "https://${HttpApi}.execute-api.${AWS::Region}.amazonaws.com/revisar-foto"

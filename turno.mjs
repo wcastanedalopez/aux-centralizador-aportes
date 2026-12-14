@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
- * Orquestador dinámico Gitflow (Corte 3 · Turnos 17 al 20 · Zona Fundación Aleya 2.0).
+ * Orquestador dinámico Gitflow (Corte 4 · Turnos 21 al 24 · Revisión de fotos con IA en AWS).
  * Vive FUERA de la carpeta del repositorio (ALEYA/) para no dejar rastro en Git.
  *
  * Uso:
- *   node turno.mjs <17..20>    Ejecuta y sube el turno indicado
+ *   node turno.mjs <21..24>    Ejecuta y sube el turno indicado
  *   node turno.mjs estado     Muestra en vivo en qué turno va el equipo en GitHub
- *   node turno.mjs cierre     Sincroniza develop con main 0.4.0 y publica tag v0.4.0
+ *   node turno.mjs cierre     Sincroniza develop con main 0.5.0 y publica tag v0.5.0
  */
 import { execFileSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, utimesSync, writeFileSync } from "node:fs";
@@ -204,6 +204,11 @@ function checkPrecondition(pre) {
     if (!check.ok) return { ok: false, msg: pre.waitMsg };
     return { ok: true };
   }
+  if (pre.type === "file_contains_in_branch") {
+    const show = tryGit(["show", `origin/${pre.branch}:${pre.path}`]);
+    if (!show.ok || !show.out.includes(pre.needle)) return { ok: false, msg: pre.waitMsg };
+    return { ok: true };
+  }
   if (pre.type === "changelog_version_in_main") {
     const show = tryGit(["show", "origin/main:CHANGELOG.md"]);
     if (!show.ok || !show.out.includes(`## [${pre.version}]`)) return { ok: false, msg: pre.waitMsg };
@@ -248,9 +253,13 @@ function runEstado() {
     } else if (t.kind === "feature") {
       // Si el siguiente turno ve su testigo en develop (incluso si alguien borró la rama del PR), cuenta como fusionado
       const nextT = MANIFEST.turns.find(x => x.id === t.id + 1);
-      const witnessInDev = nextT?.precondition?.type === "file_in_branch"
-        ? tryGit(["cat-file", "-e", `origin/develop:${nextT.precondition.path}`]).ok
-        : false;
+      let witnessInDev = false;
+      if (nextT?.precondition?.type === "file_in_branch") {
+        witnessInDev = tryGit(["cat-file", "-e", `origin/develop:${nextT.precondition.path}`]).ok;
+      } else if (nextT?.precondition?.type === "file_contains_in_branch") {
+        const s = tryGit(["show", `origin/develop:${nextT.precondition.path}`]);
+        witnessInDev = s.ok && s.out.includes(nextT.precondition.needle);
+      }
       const branchExists = tryGit(["rev-parse", "--verify", `origin/${t.branch}`]).ok;
       const mergedByGit = branchExists && tryGit(["merge-base", "--is-ancestor", `origin/${t.branch}`, "origin/develop"]).ok;
       if (witnessInDev || mergedByGit) status = "✅ PR fusionado en develop";
@@ -268,7 +277,7 @@ function runEstado() {
   if (nextTurn) {
     console.log(`\n👉 Siguiente comando a ejecutar: Turno ${nextTurn.id} (${nextTurn.author.name}) -> node turno.mjs ${nextTurn.id}\n`);
   } else {
-    console.log("\n🎉 ¡Todos los turnos (1 al 20) están publicados! Ejecuta 'node turno.mjs cierre' si aún faltan los tags.\n");
+    console.log("\n🎉 ¡Todos los turnos (1 al 24) están publicados! Ejecuta 'node turno.mjs cierre' si aún faltan los tags.\n");
   }
 }
 
@@ -276,8 +285,8 @@ function runCierre() {
   ensureLocalRepo();
   git(["fetch", "origin", "--prune"]);
   const mainCl = tryGit(["show", "origin/main:CHANGELOG.md"]);
-  if (!mainCl.ok || !mainCl.out.includes("## [0.4.0]")) {
-    console.error("⏳ Aún falta fusionar el PR de 'release/0.4.0 -> main' en GitHub antes de ejecutar 'cierre'.");
+  if (!mainCl.ok || !mainCl.out.includes("## [0.5.0]")) {
+    console.error("⏳ Aún falta fusionar el PR de 'release/0.5.0 -> main' en GitHub antes de ejecutar 'cierre'.");
     process.exit(1);
   }
 
@@ -291,7 +300,7 @@ function runCierre() {
     const ff = tryGit(["merge", "--ff-only", "origin/main"]);
     if (!ff.ok) {
       const nowIso = formatBogotaIso(Math.floor(Date.now() / 1000));
-      git(["merge", "origin/main", "-m", "chore(gitflow): sincronizar rama develop con version 0.4.0 de main"], {
+      git(["merge", "origin/main", "-m", "chore(gitflow): sincronizar rama develop con version 0.5.0 de main"], {
         env: {
           GIT_AUTHOR_NAME: william.name,
           GIT_AUTHOR_EMAIL: william.email,
@@ -306,7 +315,7 @@ function runCierre() {
   }
 
   const logMain = git(["log", "origin/main", "--grep=version 0\\.", "--format=%H|%s"]);
-  for (const v of ["0.1.0", "0.2.0", "0.3.0", "0.4.0"]) {
+  for (const v of ["0.1.0", "0.2.0", "0.3.0", "0.4.0", "0.5.0"]) {
     const tag = `v${v}`;
     const hasRemoteTag = tryGit(["ls-remote", "--tags", "origin", tag]).out?.includes(tag);
     if (hasRemoteTag) continue;
@@ -325,17 +334,17 @@ function runCierre() {
       git(["push", "origin", tag], { inherit: !process.env.ALEYA_MOCK_NOW_MS });
     }
   }
-  console.log("\n✅ Cierre completado: 'develop' quedó sincronizada con 'main' (0.4.0) y las etiquetas v0.1.0, v0.2.0, v0.3.0 y v0.4.0 están en GitHub.\n");
+  console.log("\n✅ Cierre completado: 'develop' quedó sincronizada con 'main' (0.5.0) y la etiqueta v0.5.0 (junto a v0.1.0..v0.4.0) está en GitHub.\n");
 }
 
 function runTurn(turnNum, forceRetry = false) {
   const turn = MANIFEST.turns.find((t) => t.id === turnNum);
   if (!turn) {
-    console.error(`❌ El turno ${turnNum} no existe. Usa un número del 17 al 20, 'estado' o 'cierre'.`);
+    console.error(`❌ El turno ${turnNum} no existe. Usa un número del 21 al 24, 'estado' o 'cierre'.`);
     process.exit(1);
   }
   if (turn.kind === "historical" || turn.kind === "historical_release") {
-    console.log(`\n✅ El Turno ${turn.id} ya fue publicado en cortes anteriores (v0.1.0 - v0.3.1). Continúa desde el Turno 17 (ejecuta 'node turno.mjs estado').\n`);
+    console.log(`\n✅ El Turno ${turn.id} ya fue publicado en cortes anteriores (v0.1.0 - v0.4.0). Continúa desde el Turno 21 (ejecuta 'node turno.mjs estado').\n`);
     return;
   }
 
@@ -443,9 +452,9 @@ const force = process.argv.includes("--reintentar");
 
 if (!arg || arg === "--help" || arg === "-h") {
   console.log("\nUso:");
-  console.log("  node turno.mjs <17..20>    Ejecuta y sube el turno indicado");
+  console.log("  node turno.mjs <21..24>    Ejecuta y sube el turno indicado");
   console.log("  node turno.mjs estado     Consulta en GitHub qué turnos ya están listos");
-  console.log("  node turno.mjs cierre     Sincroniza develop final y publica tags v0.1.0..v0.4.0\n");
+  console.log("  node turno.mjs cierre     Sincroniza develop final y publica tag v0.5.0\n");
   process.exit(0);
 }
 
@@ -455,8 +464,8 @@ if (arg === "estado") {
   runCierre();
 } else {
   const n = Number(arg);
-  if (!Number.isInteger(n) || n < 1 || n > 20) {
-    console.error("❌ Argumento inválido. Indica un número de turno del 17 al 20, 'estado' o 'cierre'.");
+  if (!Number.isInteger(n) || n < 1 || n > 24) {
+    console.error("❌ Argumento inválido. Indica un número de turno del 21 al 24, 'estado' o 'cierre'.");
     process.exit(1);
   }
   runTurn(n, force);

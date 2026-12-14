@@ -189,44 +189,8 @@
         "email": "jhoksanayaneth@gmail.com",
         "role": "Psicología y Criterio Ético"
       },
-      "kind": "feature",
-      "syncMainToDevelopFirst": true,
-      "branch": "features/motor-triaje-compartido-y-permisos",
-      "baseBranch": "develop",
-      "targetBranch": "develop",
-      "prTitle": "feat(triaje): desacoplar evaluación ética del semáforo y reglas de acceso del equipo",
-      "prBody": "Extrae la lógica compartida de recálculo psicométrico del semáforo y la verificación de acceso por membresía para reutilizarla en toda la aplicación.",
-      "reviewer": "William Castañeda",
-      "merger": "William Castañeda",
-      "precondition": {
-        "type": "changelog_version_in_main",
-        "version": "0.3.1",
-        "waitMsg": "La versión 0.3.1 debe estar publicada en 'main'."
-      },
-      "commits": [
-        {
-          "message": "feat(triaje): extraer motor compartido de evaluacion de solicitudes y reglas de acceso por rol",
-          "offsetMinutesAgo": 5,
-          "files": [
-            "src/lib/triaje.ts",
-            "src/lib/triaje.test.ts",
-            "src/lib/acceso-equipo.ts",
-            "src/lib/acceso-equipo.test.ts",
-            "src/components/FoundationTriageDashboard.tsx",
-            "src/components/RequireMembership.tsx"
-          ]
-        },
-        {
-          "message": "docs(changelog): registrar desacoplamiento de logica de triaje y control de membresia",
-          "offsetMinutesAgo": 1,
-          "changelog": {
-            "CHANGE": [
-              "- Desacopla el motor de recálculo del semáforo y las guardas de membresía en módulos compartidos con pruebas unitarias."
-            ]
-          },
-          "files": []
-        }
-      ]
+      "kind": "historical",
+      "branch": "features/motor-triaje-compartido-y-permisos"
     },
     {
       "id": 18,
@@ -236,58 +200,8 @@
         "email": "castanedal1409@gmail.com",
         "role": "Producto y Experiencia Aleya 2.0"
       },
-      "kind": "feature",
-      "branch": "features/firma-tactil-y-armazon-nocturno-v2",
-      "baseBranch": "develop",
-      "targetBranch": "develop",
-      "prTitle": "feat(v2-ui): agregar lienzo FirmaPad en tema noche, armazón de equipo y lógica de acta/borrador",
-      "prBody": "Incorpora el componente táctil de firma para tema noche, amplía las reglas de tokens del equipo y desacopla el sellado de actas y borradores offline.",
-      "reviewer": "William Castañeda",
-      "merger": "William Castañeda",
-      "precondition": {
-        "type": "file_in_branch",
-        "branch": "develop",
-        "path": "src/lib/triaje.ts",
-        "waitMsg": "Falta aprobar y hacer Merge en GitHub del PR del Turno 17 (features/motor-triaje-compartido-y-permisos -> develop)."
-      },
-      "commits": [
-        {
-          "message": "feat(v2-ui): agregar lienzo de firma tactil para tema noche y armazon lateral del equipo",
-          "offsetMinutesAgo": 6,
-          "files": [
-            "src/ui/v2/FirmaPad.tsx",
-            "src/ui/v2/shells.tsx",
-            "src/ui/v2/componentes.test.tsx",
-            "src/ui/v2/tokens.test.ts",
-            "docs/diseno/aleya-2.0/HANDOFF.md"
-          ]
-        },
-        {
-          "message": "feat(dominio): desacoplar logica de sellado de actas y borradores de publicacion local",
-          "offsetMinutesAgo": 3,
-          "files": [
-            "src/lib/acta-solicitud.ts",
-            "src/lib/acta-solicitud.test.ts",
-            "src/lib/publicar-borrador.ts",
-            "src/lib/publicar-borrador.test.ts",
-            "src/components/LegalAdoptionContract.tsx",
-            "src/components/PetQuickTagger.tsx"
-          ]
-        },
-        {
-          "message": "docs(changelog): documentar lienzo de firma v2, armazon nocturno y modulos de acta y borrador",
-          "offsetMinutesAgo": 1,
-          "changelog": {
-            "ADD": [
-              "- Agrega el componente táctil de firma electrónica adaptado al tema noche y el armazón de navegación para fundaciones."
-            ],
-            "CHANGE": [
-              "- Centraliza el sellado criptográfico de actas y la gestión de borradores locales de publicación."
-            ]
-          },
-          "files": []
-        }
-      ]
+      "kind": "historical",
+      "branch": "features/firma-tactil-y-armazon-nocturno-v2"
     },
     {
       "id": 19,
@@ -297,67 +211,8 @@
         "email": "wcastanedalopez@gmail.com",
         "role": "Ingeniería e Infraestructura AWS"
       },
-      "kind": "feature",
-      "branch": "features/zona-fundacion-tema-noche-v2",
-      "baseBranch": "develop",
-      "targetBranch": "develop",
-      "prTitle": "feat(v2-fundacion): zona operativa del equipo en tema noche (Semáforo, Acta, Escudo y Publicar)",
-      "prBody": "Completa la experiencia Aleya 2.0 en tema noche para fundaciones y curaduría con explicación de color del semáforo, firma de acta sin señal, consulta del Escudo y publicación con punto de extensión para revisión de fotos.",
-      "reviewer": "Adriana Castañeda",
-      "merger": "William Castañeda",
-      "precondition": {
-        "type": "file_in_branch",
-        "branch": "develop",
-        "path": "src/ui/v2/FirmaPad.tsx",
-        "waitMsg": "Falta aprobar y hacer Merge en GitHub del PR del Turno 18 (features/firma-tactil-y-armazon-nocturno-v2 -> develop)."
-      },
-      "commits": [
-        {
-          "message": "feat(v2-fundacion): construir zona del equipo en tema noche con semaforo y detalle explicativo",
-          "offsetMinutesAgo": 6,
-          "files": [
-            "src/app/v2/equipo/contexto.ts",
-            "src/app/v2/equipo/equipo-logica.ts",
-            "src/app/v2/equipo/equipo-logica.test.ts",
-            "src/app/v2/equipo/semaforo-textos.ts",
-            "src/app/v2/equipo/Barras5DEquipo.tsx",
-            "src/app/v2/equipo/ListaSemaforo.tsx",
-            "src/app/v2/equipo/DetalleSolicitud.tsx",
-            "src/app/v2/equipo/FundacionV2.tsx",
-            "src/app/v2/equipo/ZonaEquipo.tsx"
-          ]
-        },
-        {
-          "message": "feat(v2-fundacion): integrar acta digital, escudo, publicacion con punto de revision y rutas v2",
-          "offsetMinutesAgo": 3,
-          "files": [
-            "src/app/v2/equipo/ActaV2.tsx",
-            "src/app/v2/equipo/EscudoV2.tsx",
-            "src/app/v2/equipo/RevisarFoto.tsx",
-            "src/app/v2/equipo/revisar-foto.test.tsx",
-            "src/app/v2/equipo/PublicarV2.tsx",
-            "src/app/v2/equipo/equipo-arquitectura.test.ts",
-            "src/app/v2/zonas.ts",
-            "src/app/v2/AppV2.tsx",
-            "src/app/v2/logica-publica.test.ts",
-            "docs/DEMO-CHECKLIST.md",
-            "scripts/medir-arranque.mjs",
-            "tests/smoke/scripts/smoke-audit.mjs",
-            "tests/smoke/specs/12-equipo-v2.spec.ts"
-          ]
-        },
-        {
-          "message": "docs(changelog): registrar zona completa de fundacion en tema noche para aleya 2.0",
-          "offsetMinutesAgo": 1,
-          "changelog": {
-            "ADD": [
-              "- Construye la zona operativa de fundaciones en tema noche con tablero semáforo explicativo, firma de acta sin conexión, consulta del Escudo y publicación rápida.",
-              "- Incorpora las pruebas de arquitectura, lógica de permisos por rol y suite extremo a extremo de la zona del equipo."
-            ]
-          },
-          "files": []
-        }
-      ]
+      "kind": "historical",
+      "branch": "features/zona-fundacion-tema-noche-v2"
     },
     {
       "id": 20,
@@ -367,27 +222,187 @@
         "email": "wcastanedalopez@gmail.com",
         "role": "Ingeniería e Infraestructura AWS"
       },
-      "kind": "release",
+      "kind": "historical_release",
       "version": "0.4.0",
-      "releaseDate": "2026-12-13",
-      "branch": "release/0.4.0",
+      "branch": "release/0.4.0"
+    },
+    {
+      "id": 21,
+      "author": {
+        "key": "william",
+        "name": "William Castañeda",
+        "email": "wcastanedalopez@gmail.com",
+        "role": "Ingeniería e Infraestructura AWS"
+      },
+      "kind": "feature",
+      "syncMainToDevelopFirst": true,
+      "branch": "features/infra-sam-revision-foto-aws",
       "baseBranch": "develop",
-      "targetBranch": "main",
-      "prTitle": "chore(release): publicar versión 0.4.0 con zona de fundación en tema noche de Aleya 2.0",
-      "prBody": "Cuarto corte estable que completa las vistas operativas de fundaciones y curaduría en tema noche dentro de Aleya 2.0.",
+      "targetBranch": "develop",
+      "prTitle": "feat(aws-ia): definir API serverless de revisión de fotos en AWS SAM",
+      "prBody": "Agrega la plantilla SAM en infra/, la función Lambda con Rekognition y Bedrock opcional, las pruebas unitarias/estáticas y la guía de despliegue desde CloudShell.",
       "reviewer": "Adriana Castañeda",
+      "merger": "William Castañeda",
+      "precondition": {
+        "type": "changelog_version_in_main",
+        "version": "0.4.0",
+        "waitMsg": "La versión 0.4.0 debe estar publicada en 'main'."
+      },
+      "commits": [
+        {
+          "message": "feat(aws-ia): definir lambda de revision de fotos y plantilla sam con pruebas",
+          "offsetMinutesAgo": 5,
+          "files": [
+            "infra/.gitignore",
+            "infra/README.md",
+            "infra/src/revisar-foto.mjs",
+            "infra/template.yaml",
+            "infra/tests/revisar-foto.test.mjs",
+            "infra/tests/template.test.mjs",
+            "eslint.config.js",
+            "vite.config.ts"
+          ]
+        },
+        {
+          "message": "docs(changelog): registrar infraestructura sam y lambda de revision fotografica",
+          "offsetMinutesAgo": 1,
+          "changelog": {
+            "ADD": [
+              "- Agrega la función Lambda de revisión de fotos con Amazon Rekognition y Bedrock opcional detrás de API Gateway en AWS SAM."
+            ]
+          },
+          "files": []
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "author": {
+        "key": "jhoksana",
+        "name": "Jhoksana Herrera",
+        "email": "jhoksanayaneth@gmail.com",
+        "role": "Psicología y Criterio Ético"
+      },
+      "kind": "feature",
+      "branch": "features/cliente-revision-foto-ia",
+      "baseBranch": "develop",
+      "targetBranch": "develop",
+      "prTitle": "feat(aws-ia): agregar cliente de revisión de fotos con manejo respetuoso de errores",
+      "prBody": "Incorpora el tipado de VITE_IA_FOTO_URL y el cliente de consulta HTTPS sin almacenamiento local ni envío de credenciales.",
+      "reviewer": "William Castañeda",
       "merger": "William Castañeda",
       "precondition": {
         "type": "file_in_branch",
         "branch": "develop",
-        "path": "src/app/v2/equipo/FundacionV2.tsx",
-        "waitMsg": "Falta aprobar y hacer Merge en GitHub del PR del Turno 19 (features/zona-fundacion-tema-noche-v2 -> develop)."
+        "path": "infra/src/revisar-foto.mjs",
+        "waitMsg": "Falta aprobar y hacer Merge en GitHub del PR del Turno 21 (features/infra-sam-revision-foto-aws -> develop)."
       },
       "commits": [
         {
-          "message": "chore(release): publicar version 0.4.0 con zona de fundacion en tema noche de aleya 2.0",
+          "message": "feat(aws-ia): agregar cliente de revision fotografica y tipado de entorno",
+          "offsetMinutesAgo": 4,
+          "files": [
+            "src/vite-env.d.ts",
+            "src/app/v2/equipo/revisar-foto-cliente.ts"
+          ]
+        },
+        {
+          "message": "docs(changelog): documentar cliente de consulta segura para revision de fotos",
           "offsetMinutesAgo": 1,
-          "releaseVersion": "0.4.0",
+          "changelog": {
+            "ADD": [
+              "- Incorpora el cliente de revisión de fotos por HTTPS sin caché local ni bloqueo en caso de falla de red."
+            ]
+          },
+          "files": []
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "author": {
+        "key": "adriana",
+        "name": "Adriana Castañeda",
+        "email": "castanedal1409@gmail.com",
+        "role": "Producto y Experiencia Aleya 2.0"
+      },
+      "kind": "feature",
+      "branch": "features/interfaz-revision-foto-publicar-v2",
+      "baseBranch": "develop",
+      "targetBranch": "develop",
+      "prTitle": "feat(v2-fundacion): activar botón Revisar foto en Publicar y documentación AWS-IA",
+      "prBody": "Conecta el componente RevisarFoto en PublicarV2 con bloqueo de portadas inapropiadas, agrega pruebas de arquitectura y actualiza README y guía de despliegue AWS.",
+      "reviewer": "William Castañeda",
+      "merger": "William Castañeda",
+      "precondition": {
+        "type": "file_in_branch",
+        "branch": "develop",
+        "path": "src/app/v2/equipo/revisar-foto-cliente.ts",
+        "waitMsg": "Falta aprobar y hacer Merge en GitHub del PR del Turno 22 (features/cliente-revision-foto-ia -> develop)."
+      },
+      "commits": [
+        {
+          "message": "feat(v2-fundacion): conectar revision de portada con ia en publicar y pruebas de arquitectura",
+          "offsetMinutesAgo": 6,
+          "files": [
+            "src/app/v2/equipo/RevisarFoto.tsx",
+            "src/app/v2/equipo/PublicarV2.tsx",
+            "src/app/v2/equipo/revisar-foto.test.tsx",
+            "src/app/v2/equipo/equipo-arquitectura.test.ts",
+            "src/ui/v2/tokens.test.ts"
+          ]
+        },
+        {
+          "message": "docs(aws): actualizar variables de entorno, guia cloudshell y cifras en readme",
+          "offsetMinutesAgo": 3,
+          "files": [
+            ".env.example",
+            "docs/DESPLIEGUE-AWS.md",
+            "README.md"
+          ]
+        },
+        {
+          "message": "docs(changelog): registrar interfaz de revision de fotos y despliegue aws-ia",
+          "offsetMinutesAgo": 1,
+          "changelog": {
+            "CHANGE": [
+              "- Activa el botón \"Revisar foto\" en Publicar cuando existe VITE_IA_FOTO_URL, impide publicar portadas inapropiadas y documenta el despliegue en CloudShell."
+            ]
+          },
+          "files": []
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "author": {
+        "key": "william",
+        "name": "William Castañeda",
+        "email": "wcastanedalopez@gmail.com",
+        "role": "Ingeniería e Infraestructura AWS"
+      },
+      "kind": "release",
+      "version": "0.5.0",
+      "releaseDate": "2026-12-14",
+      "branch": "release/0.5.0",
+      "baseBranch": "develop",
+      "targetBranch": "main",
+      "prTitle": "chore(release): publicar versión 0.5.0 con revisión de fotos mediante IA en AWS",
+      "prBody": "Quinto corte estable que completa la revisión asistida de portadas en AWS Lambda, API Gateway, Rekognition y Bedrock opcional.",
+      "reviewer": "Adriana Castañeda",
+      "merger": "William Castañeda",
+      "precondition": {
+        "type": "file_contains_in_branch",
+        "branch": "develop",
+        "path": "src/app/v2/equipo/PublicarV2.tsx",
+        "needle": "esPortadaBloqueada",
+        "waitMsg": "Falta aprobar y hacer Merge en GitHub del PR del Turno 23 (features/interfaz-revision-foto-publicar-v2 -> develop)."
+      },
+      "commits": [
+        {
+          "message": "chore(release): publicar version 0.5.0 con revision de fotos mediante ia en aws",
+          "offsetMinutesAgo": 1,
+          "releaseVersion": "0.5.0",
           "files": [
             "package.json"
           ]
